@@ -18,8 +18,8 @@ internal static partial class Dialogs
 
         var sample = ExportPhoto.From(new Photo("IMG_4312.jpg")
         {
-            Date = "1999-06-12", Title = "Strand", Description = "Am Meer", Keywords = "Sommer"
-        }, "Urlaub") with { Backprint = "06.99" };
+            Date = "1999-06-12", Title = L.Text("Strand"), Description = L.Text("Am Meer"), Keywords = L.Text("Sommer")
+        }, L.Text("Urlaub")) with { Backprint = "06.99" };
         ExportFileNameTemplate? parsed = null;
         var apply = Buttons(dialog, form, "Übernehmen", () => parsed is not null);
         void Update()
@@ -68,7 +68,7 @@ internal static partial class Dialogs
             field.IsReadOnly = true;
             field.FontFamily = new FontFamily("Consolas");
         }
-        Copyable("Aufnahmedatum mit den vorhandenen Teilen. DATE verwendet bei fehlendem Datum „undatiert“.",
+        Copyable(L.Format("Aufnahmedatum mit den vorhandenen Teilen. DATE verwendet bei fehlendem Datum „{0}“.", ExportFileNameTemplate.UndatedText),
             "{DATE}  {YYYY-MM-DD}  {YYYY-MM}");
         Copyable("Jahr, Monat und Tag. Ein Buchstabe bei Monat oder Tag lässt die führende Null weg.",
             "{YYYY}  {YY}  {MM}  {M}  {DD}  {D}");

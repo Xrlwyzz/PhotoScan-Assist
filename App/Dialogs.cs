@@ -232,16 +232,14 @@ internal static partial class Dialogs
             {
                 if (input.Replace.IsChecked != true || !string.IsNullOrWhiteSpace(input.Value.Text)) continue;
                 input.Value.Focus();
-                MessageBox.Show(dialog, L.Text("Gib einen neuen Wert ein oder wähle Leeren."), L.Text("Wert fehlt"),
-                    MessageBoxButton.OK, MessageBoxImage.Warning);
+                ShowWarning(dialog, "Gib einen neuen Wert ein oder wähle Leeren.", "Wert fehlt");
                 return false;
             }
             string? dateValue = date?.NewValue;
             if (!PhotoDate.TryParse(dateValue, out var parsed))
             {
                 date?.Value.Focus();
-                MessageBox.Show(dialog, L.Text("Verwende JJJJ, JJJJ-MM oder JJJJ-MM-TT."), L.Text("Datum prüfen"),
-                    MessageBoxButton.OK, MessageBoxImage.Warning);
+                ShowWarning(dialog, "Verwende JJJJ, JJJJ-MM oder JJJJ-MM-TT.", "Datum prüfen");
                 return false;
             }
             result = new MetadataEdit(parsed?.ToString() ?? dateValue, title?.NewValue, description?.NewValue, keywords?.NewValue);
@@ -295,8 +293,8 @@ internal static partial class Dialogs
                 !int.TryParse(pivot.Text, out int century) || century is < 0 or > 99 ||
                 shortcuts.Distinct().Count() != shortcuts.Length)
             {
-                MessageBox.Show(dialog, L.Text("Auflösung 75–1200 dpi, Jahresgrenze 0–99 und vier unterschiedliche Tasten angeben."),
-                    L.Text("Einstellungen prüfen"), MessageBoxButton.OK, MessageBoxImage.Warning);
+                ShowWarning(dialog, "Auflösung 75–1200 dpi, Jahresgrenze 0–99 und vier unterschiedliche Tasten angeben.",
+                    "Einstellungen prüfen");
                 return false;
             }
             result = options with
@@ -342,7 +340,7 @@ internal static partial class Dialogs
             string value = field.Text.Trim();
             if (!valid(value))
             {
-                MessageBox.Show(dialog, L.Text("Bitte die Eingabe prüfen."), L.Text(title), MessageBoxButton.OK, MessageBoxImage.Warning);
+                ShowWarning(dialog, "Bitte die Eingabe prüfen.", title);
                 return false;
             }
             result = value;
@@ -504,6 +502,26 @@ internal static partial class Dialogs
         return dialog.ShowDialog() == true ? picker.SelectedItem as Photo : null;
     }
 
+    public static bool Confirm(Window owner, string text, string title)
+    {
+        var (dialog, form) = Form(owner, title, 465);
+        Label(form, text);
+        Buttons(dialog, form, "Ja", () => true, defaultAccept: false, cancelLabel: "Nein");
+        return dialog.ShowDialog() == true;
+    }
+
+    public static void ShowWarning(Window owner, string text, string title)
+    {
+        var (dialog, form) = Form(owner, title, 465);
+        Label(form, text);
+        form.Children.Add(new Button
+        {
+            Content = "OK", IsDefault = true, IsCancel = true,
+            HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(0, 12, 0, 0)
+        });
+        dialog.ShowDialog();
+    }
+
     private static (Window Dialog, StackPanel Form) Form(Window owner, string title, int width)
     {
         var dialog = new Window
@@ -538,11 +556,12 @@ internal static partial class Dialogs
         return field;
     }
 
-    private static Button Buttons(Window dialog, StackPanel form, string accept, Func<bool> apply, bool defaultAccept = true)
+    private static Button Buttons(Window dialog, StackPanel form, string accept, Func<bool> apply, bool defaultAccept = true,
+        string cancelLabel = "Abbrechen")
     {
         var panel = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right,
             Margin = new Thickness(0, 16, 0, 0) };
-        var cancel = new Button { Content = L.Text("Abbrechen"), IsCancel = true, IsDefault = !defaultAccept };
+        var cancel = new Button { Content = L.Text(cancelLabel), IsCancel = true, IsDefault = !defaultAccept };
         var button = new Button { Content = L.Text(accept), IsDefault = defaultAccept, Margin = new Thickness(0) };
         button.Style = (Style)Application.Current.FindResource("Primary");
         button.Click += (_, _) => { if (apply()) dialog.DialogResult = true; };

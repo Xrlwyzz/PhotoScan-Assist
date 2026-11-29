@@ -92,8 +92,8 @@ internal sealed class ExifService(string scratch)
             if (photo.Date is { Day: null } || !string.IsNullOrWhiteSpace(photo.Backprint))
             {
                 var comment = new List<string>();
-                if (photo.Date is PhotoDate partial) comment.Add("Datumsangabe: " + partial);
-                if (!string.IsNullOrWhiteSpace(photo.Backprint)) comment.Add("Rückseitenaufdruck: " + photo.Backprint);
+                if (photo.Date is PhotoDate partial) comment.Add(L.Format("Datumsangabe: {0}", partial));
+                if (!string.IsNullOrWhiteSpace(photo.Backprint)) comment.Add(L.Format("Rückseitenaufdruck: {0}", photo.Backprint));
                 Text("EXIF:UserComment", string.Join(Environment.NewLine, comment));
             }
             arguments.Add(target);

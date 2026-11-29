@@ -12,6 +12,7 @@
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <Product>PhotoScan Assist</Product>
     <AssemblyTitle>PhotoScan Assist</AssemblyTitle>
+    <Version>1.0.1</Version>
     <Description>Windows application for scanning and organizing printed photos.</Description>
     <OrientationModelPath Condition="'$(OrientationModelPath)' == ''">../vendor/orientation-v2.onnx</OrientationModelPath>
     <OrientationModelPath Condition="!Exists('$(OrientationModelPath)') And Exists('../../Foto-Drehtest/.runtime/orientation-v2.onnx')">../../Foto-Drehtest/.runtime/orientation-v2.onnx</OrientationModelPath>

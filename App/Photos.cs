@@ -77,7 +77,8 @@ internal sealed record PhotoChanges(string Date, string Title, string Descriptio
 internal sealed record PhotoExportState(string Front, string? Back, string Date, string Title, string Description,
     string Keywords, int Turn, ImageCorrections Corrections, string Backprint, PhotoDate? OriginalDate, string? OriginalExifTime);
 
-internal sealed record PhotoExportRecord(string Path, PhotoExportState State, string? NameTemplate = null, string? BatchName = null);
+internal sealed record PhotoExportRecord(string Path, PhotoExportState State, string? NameTemplate = null, string? BatchName = null,
+    string? UndatedText = null);
 
 internal sealed record PhotoState(string Front, string? Back, bool MissingBack, bool ScanModeUnclear, PhotoChanges Changes,
     PhotoDate? OriginalDate, string? OriginalExifTime, PhotoDate? SuggestedDate, string Backprint, StampRegion? StampRegion,
@@ -299,14 +300,17 @@ internal sealed class Photo : Notify
         !Dirty && _export is not null && File.Exists(_export.Path) &&
         string.Equals(Path.GetDirectoryName(_export.Path), folder, StringComparison.OrdinalIgnoreCase) &&
         (_export.NameTemplate ?? ExportFileNameTemplate.DefaultText) == template.Text &&
-        (!template.UsesBatch || _export.BatchName == batchName);
+        (!template.UsesBatch || _export.BatchName == batchName) &&
+        (!template.UsesUndatedFallback || !string.IsNullOrWhiteSpace(Date) ||
+            (_export.UndatedText ?? ExportFileNameTemplate.LegacyUndatedText) == ExportFileNameTemplate.UndatedText);
 
     public PhotoExportState ExportState() => new(Front, Back, Date, Title, Description, Keywords, Turn,
         Corrections, Backprint, OriginalDate, OriginalExifTime);
 
-    public void RecordExport(string path, ExportPhoto photo, ExportFileNameTemplate template)
+    public void RecordExport(string path, ExportPhoto photo, ExportFileNameTemplate template, string undatedText)
     {
-        _export = new PhotoExportRecord(path, photo.State, template.Text, template.UsesBatch ? photo.BatchName : null);
+        _export = new PhotoExportRecord(path, photo.State, template.Text, template.UsesBatch ? photo.BatchName : null,
+            template.UsesUndatedFallback && photo.Date is null ? undatedText : null);
         Raise(nameof(Dirty));
         Raise(nameof(State));
         Raise(nameof(ListStatus));

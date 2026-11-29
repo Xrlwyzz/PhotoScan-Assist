@@ -16,7 +16,7 @@ Drop folders onto the window to create batches, or drop image files to add them 
 
 Select **Review** to find photos that need attention. Select **Save batch** or press **Ctrl+S** to see the export preview. Your workspace is saved locally. An exported copy is written only when you confirm the JPEG export.
 
-Choose **Settings → File names…** to set the default file name template. The export dialog lets you change it for the current export and previews the resulting names. The default is `{DATE}_{N}`, for example `1999-06_0001.jpg`. Use **Template help…** to copy variables for date parts, the original file name, the batch, metadata, and sequence numbers. Custom templates with an explicit sequence start at 1 for each export and skip names in use. The default continues its sequence in the destination folder. Name collisions never overwrite existing files.
+Choose **Settings → File names…** to set the default file name template. The export dialog lets you change it for the current export and previews the resulting names. The default is `{DATE}_{N}`, for example `1999-06_0001.jpg`. When the date is missing, `{DATE}` uses the label for the selected app language. Use **Template help…** to copy variables for date parts, the original file name, the batch, metadata, and sequence numbers. Custom templates with an explicit sequence start at 1 for each export and skip names in use. The default continues its sequence in the destination folder. Name collisions never overwrite existing files.
 
 The **Language** dropdown in **Settings** switches between German, English, French, Spanish, and Russian. By default the app follows the Windows display language, with English as a fallback.
 

@@ -26,6 +26,7 @@ public partial class MainWindow
             .Select(photo => (Photo: photo, BatchName: batch.Name))).ToDictionary(entry => entry.Photo, entry => entry.BatchName);
         if (Dialogs.ReviewExport(this, photos, batchNames, folder ?? _options.ExportFolder,
             nameTemplate ?? _options.ExportNameTemplate) is not { } plan) return;
+        string undatedText = ExportFileNameTemplate.UndatedText;
         _options = _options with { ExportFolder = plan.Folder };
         await RunOperationAsync("JPEGs werden exportiert …", async token =>
         {
@@ -39,7 +40,7 @@ public partial class MainWindow
                 try
                 {
                     string path = await Task.Run(() => _services.Exporter.SaveAsync(item.Snapshot, plan.Folder, item.FileName, token, plannedNames), token);
-                    item.Photo.RecordExport(path, item.Snapshot, plan.NameTemplate);
+                    item.Photo.RecordExport(path, item.Snapshot, plan.NameTemplate, undatedText);
                     saved++;
                     details.Add($"Gespeichert · {Path.GetFileName(path)}");
                 }

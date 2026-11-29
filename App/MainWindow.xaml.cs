@@ -202,7 +202,7 @@ public partial class MainWindow : Window
             }
             if (result.Error is not null)
             {
-                Warn($"Der Scan wurde unterbrochen.\n\n{result.Error.GetBaseException().Message}", "TWAIN");
+                Warn(L.Text("Der Scan wurde unterbrochen.") + "\n\n" + L.Display(result.Error.GetBaseException().Message), "TWAIN");
                 status = L.Combine("Scan unterbrochen.", status);
             }
             else if (result.Cancelled) status = L.Combine("Scan gestoppt.", status);
@@ -288,7 +288,7 @@ public partial class MainWindow : Window
                 if (received.Count > 0)
                     AddPhotos(AddBatch(L.Format("Nachscan {0}", ++_scanBatches)), received, imported: false);
                 CommitCapture(outcome.Pages);
-                string detail = outcome.Error is null ? "" : "\n\n" + outcome.Error.GetBaseException().Message;
+                string detail = outcome.Error is null ? "" : "\n\n" + L.Display(outcome.Error.GetBaseException().Message);
                 string found = received.Count > 0 ? " " + L.Text("Empfangene Seiten liegen in einem eigenen Nachscan-Stapel.") : "";
                 Warn(L.Text("Für den Austausch wird ein vollständiger Scan des einzelnen Fotos benötigt.") + found + detail, "Foto neu scannen");
             }
@@ -986,7 +986,6 @@ public partial class MainWindow : Window
         _statusSource = status;
         if (StatusText is not null) StatusText.Text = L.Display(status);
     }
-    private bool Ask(string text, string title) =>
-        MessageBox.Show(this, L.Display(text), L.Display(title), MessageBoxButton.YesNo, MessageBoxImage.Question, MessageBoxResult.No) == MessageBoxResult.Yes;
-    private void Warn(string text, string title) => MessageBox.Show(this, L.Display(text), L.Display(title), MessageBoxButton.OK, MessageBoxImage.Warning);
+    private bool Ask(string text, string title) => Dialogs.Confirm(this, text, title);
+    private void Warn(string text, string title) => Dialogs.ShowWarning(this, text, title);
 }

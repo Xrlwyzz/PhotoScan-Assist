@@ -35,7 +35,7 @@ internal static class L
     public static string Text(string source)
     {
         if (_language is 0 or 1) return source;
-        if (Strings.TryGetValue(source, out var words)) return words[_language - 1];
+        if (Strings.TryGetValue(source, out var words)) return Translate(words);
         return source;
     }
 
@@ -48,7 +48,7 @@ internal static class L
     {
         if (source.Contains('\u001f')) return string.Join(" · ", source.Split('\u001f').Select(Display));
         if (_language is 0 or 1 || source.Length == 0) return source;
-        if (Strings.TryGetValue(source, out var words)) return words[_language - 1];
+        if (Strings.TryGetValue(source, out var words)) return Translate(words);
         foreach (var (key, pattern, positions) in Templates)
         {
             var match = pattern.Match(source);
@@ -61,16 +61,28 @@ internal static class L
                 case "Wiederholt · {0}":
                 case "{0} zu „{1}“ hinzugefügt.":
                 case "Prüfen · {0}":
+                case "TWAIN-Gerätesuche fehlgeschlagen · {0}":
+                case "Scanner-Einstellungen konnten nicht gespeichert werden · {0}":
+                case "Arbeitsstand konnte nicht gesichert werden · {0}":
+                case "Vorschau · {0}":
                     values[0] = Display((string)values[0]);
                     break;
-                case "Zurückgestellt · {0} · {1}":
                 case "Fehler · {0} · {1}":
+                    values[1] = Display((string)values[1]);
+                    break;
+                case "Zurückgestellt · {0} · {1}":
                     values[1] = Text((string)values[1]);
                     break;
             }
             return Format(key, values);
         }
         return source;
+    }
+
+    private static string Translate(string[] words)
+    {
+        string translation = words[_language - 1];
+        return string.IsNullOrWhiteSpace(translation) ? words[1] : translation;
     }
 
     private static Dictionary<string, string[]> Load()
@@ -83,7 +95,8 @@ internal static class L
         {
             if (string.IsNullOrWhiteSpace(line) || line.StartsWith('#')) continue;
             var words = line.Split('|');
-            if (words.Length != 5 || words.Any(string.IsNullOrEmpty)) throw new InvalidDataException("Invalid translation: " + words[0]);
+            if (words.Length != 5 || string.IsNullOrWhiteSpace(words[0]) || string.IsNullOrWhiteSpace(words[1]))
+                throw new InvalidDataException("Missing translation key or English fallback: " + words[0]);
             result.Add(words[0], words);
         }
         return result;

@@ -6,6 +6,7 @@ namespace PhotoScan;
 internal sealed class ExportFileNameTemplate
 {
     public const string DefaultText = "{DATE}_{N}";
+    public const string LegacyUndatedText = "undatiert";
     private const int MaxStemLength = 240;
     private static readonly Regex Markers = new(@"\{\{|\}\}|\{([^{}]*)\}|[{}]", RegexOptions.CultureInvariant);
     private static readonly Regex InvalidCharacters = new(@"[<>:""/\\|?*\p{Cc}]+", RegexOptions.CultureInvariant);
@@ -14,7 +15,7 @@ internal sealed class ExportFileNameTemplate
 
     private static readonly Dictionary<string, Func<ExportPhoto, string>> Values = new(StringComparer.OrdinalIgnoreCase)
     {
-        ["DATE"] = photo => photo.Date?.ToString() ?? "undatiert",
+        ["DATE"] = photo => photo.Date?.ToString() ?? UndatedText,
         ["YYYY"] = photo => Number(photo.Date?.Year, "0000"),
         ["YY"] = photo => Number(photo.Date?.Year % 100, "00"),
         ["MM"] = photo => Number(photo.Date?.Month, "00"),
@@ -38,19 +39,22 @@ internal sealed class ExportFileNameTemplate
     private sealed record Part(string Text, Func<ExportPhoto, string>? Value = null, int Width = 0);
     private readonly Part[] _parts;
 
-    private ExportFileNameTemplate(string text, Part[] parts, bool usesBatch)
+    private ExportFileNameTemplate(string text, Part[] parts, bool usesBatch, bool usesUndatedFallback)
     {
         Text = text;
         _parts = parts;
         UsesBatch = usesBatch;
+        UsesUndatedFallback = usesUndatedFallback;
         HasNumber = parts.Any(part => part.Width > 0);
     }
 
     internal static ExportFileNameTemplate Default { get; } = new(DefaultText,
-        [new("", Values["DATE"]), new("_"), new("", Width: 4)], usesBatch: false);
+        [new("", Values["DATE"]), new("_"), new("", Width: 4)], usesBatch: false, usesUndatedFallback: true);
 
     public string Text { get; }
+    public static string UndatedText => L.Text(LegacyUndatedText);
     public bool UsesBatch { get; }
+    public bool UsesUndatedFallback { get; }
     public bool HasNumber { get; }
     public bool IsDefault => Text.Equals(DefaultText, StringComparison.OrdinalIgnoreCase);
 
@@ -68,6 +72,7 @@ internal sealed class ExportFileNameTemplate
         }
         var parts = new List<Part>();
         bool usesBatch = false;
+        bool usesUndatedFallback = false;
         int position = 0;
         foreach (Match match in Markers.Matches(text))
         {
@@ -87,6 +92,7 @@ internal sealed class ExportFileNameTemplate
             if (Values.TryGetValue(variable, out var value))
             {
                 usesBatch |= variable.Equals("BATCH", StringComparison.OrdinalIgnoreCase);
+                usesUndatedFallback |= variable.Equals("DATE", StringComparison.OrdinalIgnoreCase);
                 parts.Add(new Part("", value));
             }
             else if (variable.Equals("N", StringComparison.OrdinalIgnoreCase)) parts.Add(new Part("", Width: 4));
@@ -99,7 +105,7 @@ internal sealed class ExportFileNameTemplate
             }
         }
         if (position < text.Length) parts.Add(new Part(text[position..]));
-        template = new ExportFileNameTemplate(text, parts.ToArray(), usesBatch);
+        template = new ExportFileNameTemplate(text, parts.ToArray(), usesBatch, usesUndatedFallback);
         return true;
     }
 
@@ -109,7 +115,7 @@ internal sealed class ExportFileNameTemplate
             ? number.ToString("D" + part.Width, CultureInfo.InvariantCulture)
             : part.Value is { } value ? value(photo) : part.Text));
         stem = InvalidCharacters.Replace(stem, "_").Trim(' ', '.');
-        if (string.IsNullOrWhiteSpace(stem)) stem = "Foto";
+        if (string.IsNullOrWhiteSpace(stem)) stem = L.Text("Foto");
         if (DeviceName.IsMatch(stem)) stem = "_" + stem;
         return stem.Length > MaxStemLength && HasNumber
             ? WithSuffix(stem + ".jpg", number)
