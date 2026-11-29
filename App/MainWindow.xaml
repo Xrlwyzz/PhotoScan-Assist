@@ -1,0 +1,556 @@
+<Window x:Class="FotoStapel.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:FotoStapel"
+        Title="PhotoScan Assist" Width="1450" Height="890" MinWidth="900" MinHeight="640"
+        WindowStartupLocation="CenterScreen"
+        Loaded="WindowLoaded" Closing="WindowClosing" PreviewKeyDown="WindowKeyDown" SizeChanged="RibbonSizeChanged">
+  <Window.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="RibbonResources.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+    <Style x:Key="RibbonTab" TargetType="TabItem">
+      <Setter Property="Foreground" Value="{StaticResource Muted}" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="Padding" Value="17,9" />
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="TabItem">
+            <Border x:Name="TabFrame" Background="Transparent" BorderBrush="Transparent" BorderThickness="0,0,0,2"
+                    Padding="{TemplateBinding Padding}" Margin="1,0">
+              <ContentPresenter ContentSource="Header" RecognizesAccessKey="True" />
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="TabFrame" Property="Background" Value="#E8F1EF" />
+              </Trigger>
+              <Trigger Property="IsSelected" Value="True">
+                <Setter TargetName="TabFrame" Property="Background" Value="#FFFFFF" />
+                <Setter TargetName="TabFrame" Property="BorderBrush" Value="{StaticResource Accent}" />
+                <Setter Property="Foreground" Value="{StaticResource Accent}" />
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style x:Key="RibbonBand" TargetType="Border">
+      <Setter Property="Background" Value="{StaticResource Panel}" />
+      <Setter Property="BorderBrush" Value="{StaticResource Line}" />
+      <Setter Property="BorderThickness" Value="0,1,0,1" />
+      <Setter Property="Padding" Value="12,8,12,6" />
+    </Style>
+    <Style x:Key="RibbonGroup" TargetType="Border">
+      <Setter Property="BorderBrush" Value="{StaticResource Line}" />
+      <Setter Property="BorderThickness" Value="0,0,1,0" />
+      <Setter Property="Padding" Value="0,0,10,0" />
+      <Setter Property="Margin" Value="0,0,12,0" />
+    </Style>
+    <Style x:Key="RibbonCaption" TargetType="TextBlock" BasedOn="{StaticResource Label}">
+      <Setter Property="Margin" Value="0,5,0,0" />
+      <Setter Property="HorizontalAlignment" Value="Center" />
+    </Style>
+    <Style x:Key="DockHeader" TargetType="Border">
+      <Setter Property="Background" Value="#F5F8F8" />
+      <Setter Property="BorderBrush" Value="{StaticResource Line}" />
+      <Setter Property="BorderThickness" Value="0,0,0,1" />
+      <Setter Property="CornerRadius" Value="6,6,0,0" />
+      <Setter Property="Padding" Value="10,7" />
+      <Setter Property="Cursor" Value="SizeAll" />
+      <Setter Property="Focusable" Value="True" />
+      <Setter Property="ToolTip" Value="Ziehen zum Andocken. Rechtsklick für weitere Möglichkeiten." />
+      <Style.Triggers>
+        <Trigger Property="IsMouseOver" Value="True"><Setter Property="Background" Value="#E9F2F1" /></Trigger>
+        <Trigger Property="IsKeyboardFocused" Value="True"><Setter Property="BorderBrush" Value="{StaticResource Accent}" /></Trigger>
+      </Style.Triggers>
+    </Style>
+    <Style x:Key="DockGripText" TargetType="TextBlock">
+      <Setter Property="Text" Value="⠿" />
+      <Setter Property="Foreground" Value="{StaticResource Muted}" />
+      <Setter Property="FontSize" Value="16" />
+      <Setter Property="Margin" Value="0,0,6,0" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style x:Key="PaneSplitter" TargetType="Thumb">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Focusable" Value="True" />
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Thumb">
+            <Border Background="{TemplateBinding Background}" CornerRadius="3">
+              <Border x:Name="GripLine" Width="2" Height="26" CornerRadius="1" Background="#B8CCCF"
+                      HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="Tag" Value="Rows">
+                <Setter TargetName="GripLine" Property="Width" Value="26" />
+                <Setter TargetName="GripLine" Property="Height" Value="2" />
+              </Trigger>
+              <Trigger Property="IsMouseOver" Value="True"><Setter Property="Background" Value="#9CC5BE" /></Trigger>
+              <Trigger Property="IsKeyboardFocused" Value="True"><Setter Property="Background" Value="#78A8A0" /></Trigger>
+              <Trigger Property="IsDragging" Value="True"><Setter Property="Background" Value="{StaticResource Accent}" /></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    </ResourceDictionary>
+  </Window.Resources>
+  <Grid ClipToBounds="True">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" /><RowDefinition Height="*" /><RowDefinition Height="Auto" /><RowDefinition Height="35" />
+    </Grid.RowDefinitions>
+    <TabControl x:Name="Ribbon" Background="#F1F4F5" BorderThickness="0" Padding="0" ItemContainerStyle="{StaticResource RibbonTab}"
+                Loaded="RibbonLoaded" SizeChanged="RibbonSizeChanged" SelectionChanged="RibbonSelectionChanged">
+      <TabControl.Template>
+        <ControlTemplate TargetType="TabControl">
+          <DockPanel Background="{TemplateBinding Background}" KeyboardNavigation.TabNavigation="Local">
+            <TabPanel DockPanel.Dock="Top" IsItemsHost="True" Margin="11,1,0,0" />
+            <ContentPresenter x:Name="PART_SelectedContentHost" ContentSource="SelectedContent" />
+          </DockPanel>
+        </ControlTemplate>
+      </TabControl.Template>
+      <TabItem Header="{local:Tr '_Datei'}" AutomationProperties.Name="{local:Tr 'Datei'}">
+        <Border Style="{StaticResource RibbonBand}">
+          <StackPanel Orientation="Horizontal">
+            <Border Style="{StaticResource RibbonGroup}">
+              <StackPanel>
+                <Button x:Name="ImportButton" Click="ImportClick" Content="{local:Tr 'Ordner öffnen…'}" ToolTip="{local:Tr 'Ordner mit Fotos öffnen'}"
+                        Style="{StaticResource RibbonAction}" local:RibbonDisplay.Icon="{StaticResource IconFolder}" Margin="0" />
+                <TextBlock Text="{local:Tr 'Import'}" Style="{StaticResource RibbonCaption}" />
+              </StackPanel>
+            </Border>
+            <Border Style="{StaticResource RibbonGroup}">
+              <StackPanel>
+                <StackPanel Orientation="Horizontal">
+                  <ComboBox x:Name="ScannerList" Width="230" DisplayMemberPath="Label" Margin="0,0,7,0"
+                            ToolTip="{local:Tr 'TWAIN-Scanner auswählen'}" AutomationProperties.Name="{local:Tr 'TWAIN-Scanner'}" SelectionChanged="ScannerChanged" />
+                  <Button x:Name="FindButton" Click="FindScannersClick" Content="{local:Tr 'Suchen'}" ToolTip="{local:Tr 'Verfügbare TWAIN-Scanner suchen'}"
+                          Style="{StaticResource RibbonAction}" local:RibbonDisplay.Icon="{StaticResource IconRefresh}" />
+                  <Button x:Name="ScanButton" Click="ScanClick" Content="{local:Tr 'Scannen'}" Style="{StaticResource RibbonPrimary}"
+                          local:RibbonDisplay.Icon="{StaticResource IconScan}" Margin="0" />
+                </StackPanel>
+                <TextBlock Text="{local:Tr 'Scanner'}" Style="{StaticResource RibbonCaption}" />
+              </StackPanel>
+            </Border>
+            <StackPanel>
+              <StackPanel Orientation="Horizontal">
+                <Button Click="SaveSessionClick" Content="{local:Tr 'Arbeitsstand sichern'}" ToolTip="{local:Tr 'Offene Stapel für den nächsten Start sichern'}"
+                        Style="{StaticResource RibbonAction}" local:RibbonDisplay.Icon="{StaticResource IconSave}" />
+                <Button x:Name="SaveSelectedButton" Click="SaveSelectedClick" Content="{local:Tr 'Auswahl speichern'}" ToolTip="{local:Tr 'Markierte Fotos als JPEG speichern'}"
+                        Style="{StaticResource RibbonAction}" local:RibbonDisplay.Icon="{StaticResource IconSave}" />
+                <Button x:Name="SaveBatchButton" Click="SaveBatchClick" Content="{local:Tr 'Stapel speichern'}" ToolTip="{local:Tr 'Alle Fotos im ausgewählten Stapel als JPEG speichern (Strg+S)'}"
+                        Style="{StaticResource RibbonAction}" local:RibbonDisplay.Icon="{StaticResource IconSaveStack}" Margin="0" />
+              </StackPanel>
+              <TextBlock Text="{local:Tr 'Export'}" Style="{StaticResource RibbonCaption}" />
+            </StackPanel>
+          </StackPanel>
+        </Border>
+      </TabItem>
+      <TabItem Header="{local:Tr '_Foto'}" AutomationProperties.Name="{local:Tr 'Foto'}">
+        <Border Style="{StaticResource RibbonBand}">
+          <StackPanel Orientation="Horizontal">
+            <Border Style="{StaticResource RibbonGroup}">
+              <StackPanel>
+                <StackPanel Orientation="Horizontal">
+                  <Button x:Name="TurnLeftButton" Click="TurnLeftClick" Content="{local:Tr 'Links drehen'}" ToolTip="{local:Tr 'Markierte Fotos um 90° nach links drehen'}"
+                          Style="{StaticResource RibbonAction}" local:RibbonDisplay.Icon="{StaticResource IconLeft}" />
+                  <Button x:Name="TurnRightButton" Click="TurnRightClick" Content="{local:Tr 'Rechts drehen'}" ToolTip="{local:Tr 'Markierte Fotos um 90° nach rechts drehen'}"
+                          Style="{StaticResource RibbonAction}" local:RibbonDisplay.Icon="{StaticResource IconRight}" />
+                  <Button x:Name="ReplaceButton" Click="ReplaceClick" Content="{local:Tr 'Neu scannen'}" ToolTip="{local:Tr 'Ausgewähltes Foto erneut scannen'}"
+                          Style="{StaticResource RibbonAction}" local:RibbonDisplay.Icon="{StaticResource IconScan}" />
+                  <Button x:Name="RemoveButton" Click="RemoveClick" Content="{local:Tr 'Löschen…'}" ToolTip="{local:Tr 'Markierte Fotos aus dem Stapel löschen (Entf)'}"
+                          Style="{StaticResource RibbonAction}" local:RibbonDisplay.Icon="{StaticResource IconTrash}" Margin="0" />
+                </StackPanel>
+                <TextBlock Text="{local:Tr 'Bearbeiten'}" Style="{StaticResource RibbonCaption}" />
+              </StackPanel>
+            </Border>
+            <Border Style="{StaticResource RibbonGroup}">
+              <StackPanel>
+                <StackPanel Orientation="Horizontal">
+                  <Button x:Name="CropFrontButton" Click="CropFrontClick" Content="{local:Tr 'Zuschneiden…'}" ToolTip="{local:Tr 'Vorderseite zuschneiden'}"
+                          Style="{StaticResource RibbonAction}" local:RibbonDisplay.Icon="{StaticResource IconCrop}" />
+                  <Button x:Name="StraightenButton" Click="StraightenFrontClick" Content="{local:Tr 'Gerade richten…'}" ToolTip="{local:Tr 'Schief eingezogene Vorderseite gerade richten'}"
+                          Style="{StaticResource RibbonAction}" local:RibbonDisplay.Icon="{StaticResource IconStraighten}" Margin="0" />
+                </StackPanel>
+                <TextBlock Text="{local:Tr 'Vorderseite'}" Style="{StaticResource RibbonCaption}" />
+              </StackPanel>
+            </Border>
+            <Border Style="{StaticResource RibbonGroup}">
+              <StackPanel>
+              <StackPanel Orientation="Horizontal">
+                <Button x:Name="BulkMetadataButton" Click="BulkMetadataClick" Content="{local:Tr 'Metadaten der Auswahl…'}" ToolTip="{local:Tr 'Metadaten der markierten Fotos bearbeiten'}"
+                        Style="{StaticResource RibbonAction}" local:RibbonDisplay.Icon="{StaticResource IconEditMetadata}" Margin="0" />
+              </StackPanel>
+              <TextBlock Text="{local:Tr 'Metadaten'}" Style="{StaticResource RibbonCaption}" />
+              </StackPanel>
+            </Border>
+            <StackPanel>
+              <StackPanel Orientation="Horizontal">
+                <Button x:Name="UndoButton" Click="UndoClick" Content="{local:Tr 'Rückgängig'}" ToolTip="{local:Tr 'Letzte Änderung rückgängig machen (Strg+Z)'}"
+                        Style="{StaticResource RibbonAction}" local:RibbonDisplay.Icon="{StaticResource IconUndo}" />
+                <Button x:Name="RedoButton" Click="RedoClick" Content="{local:Tr 'Wiederholen'}" ToolTip="{local:Tr 'Rückgängig gemachte Änderung wiederholen (Strg+Y)'}"
+                        Style="{StaticResource RibbonAction}" local:RibbonDisplay.Icon="{StaticResource IconRedo}" Margin="0" />
+              </StackPanel>
+              <TextBlock Text="{local:Tr 'Verlauf'}" Style="{StaticResource RibbonCaption}" />
+            </StackPanel>
+          </StackPanel>
+        </Border>
+      </TabItem>
+      <TabItem Header="{local:Tr '_Stapel'}" AutomationProperties.Name="{local:Tr 'Stapel'}">
+        <Border Style="{StaticResource RibbonBand}">
+          <StackPanel Orientation="Horizontal">
+            <Border Style="{StaticResource RibbonGroup}">
+              <StackPanel>
+                <StackPanel Orientation="Horizontal">
+                  <Button x:Name="NewBatchButton" Click="NewBatchClick" Content="{local:Tr 'Neuer Stapel'}" ToolTip="{local:Tr 'Einen neuen leeren Stapel anlegen'}"
+                          Style="{StaticResource RibbonAction}" local:RibbonDisplay.Icon="{StaticResource IconNewStack}" />
+                  <Button x:Name="RenameBatchButton" Click="RenameBatchClick" Content="{local:Tr 'Umbenennen…'}" ToolTip="{local:Tr 'Ausgewählten Stapel umbenennen'}"
+                          Style="{StaticResource RibbonAction}" local:RibbonDisplay.Icon="{StaticResource IconRename}" />
+                  <Button x:Name="DeleteBatchButton" Click="DeleteBatchClick" Content="{local:Tr 'Löschen…'}" ToolTip="{local:Tr 'Ausgewählten Stapel aus dem Arbeitsstand löschen'}"
+                          Style="{StaticResource RibbonAction}" local:RibbonDisplay.Icon="{StaticResource IconTrash}" Margin="0" />
+                </StackPanel>
+                <TextBlock Text="{local:Tr 'Verwalten'}" Style="{StaticResource RibbonCaption}" />
+              </StackPanel>
+            </Border>
+            <StackPanel>
+              <StackPanel Orientation="Horizontal">
+                <Button x:Name="SaveFromStackButton" Click="SaveBatchClick" Content="{local:Tr 'Stapel speichern'}" ToolTip="{local:Tr 'Alle Fotos im ausgewählten Stapel als JPEG speichern'}"
+                        Style="{StaticResource RibbonAction}" local:RibbonDisplay.Icon="{StaticResource IconSaveStack}" />
+                <Button x:Name="BatchDateButton" Click="BatchDateClick" Content="{local:Tr 'Datum für undatierte Fotos…'}" ToolTip="{local:Tr 'Gemeinsames Datum für alle Fotos ohne Datum im Stapel eintragen'}"
+                        Style="{StaticResource RibbonAction}" local:RibbonDisplay.Icon="{StaticResource IconCalendar}" Margin="0" />
+              </StackPanel>
+              <TextBlock Text="{local:Tr 'Fotos im Stapel'}" Style="{StaticResource RibbonCaption}" />
+            </StackPanel>
+          </StackPanel>
+        </Border>
+      </TabItem>
+      <TabItem Header="{local:Tr '_Prüfen'}" AutomationProperties.Name="{local:Tr 'Prüfen'}">
+        <Border Style="{StaticResource RibbonBand}">
+          <StackPanel Orientation="Horizontal">
+            <Border Style="{StaticResource RibbonGroup}">
+              <StackPanel>
+                <StackPanel Orientation="Horizontal">
+                  <ToggleButton x:Name="ReviewFilterButton" Click="ReviewFilterClick" Content="{local:Tr 'Nur prüfen'}" ToolTip="{local:Tr 'Fotos mit Prüfhinweis anzeigen'}"
+                                Style="{StaticResource RibbonToggle}" local:RibbonDisplay.Icon="{StaticResource IconFilter}" />
+                  <Button x:Name="NextIssueButton" Click="NextIssueClick" Content="{local:Tr 'Nächste Auffälligkeit'}" ToolTip="{local:Tr 'Zum nächsten Foto mit Prüfhinweis springen (F8)'}"
+                          Style="{StaticResource RibbonAction}" local:RibbonDisplay.Icon="{StaticResource IconNext}" />
+                  <Button x:Name="MarkReviewedButton" Click="MarkReviewedClick" Content="{local:Tr 'Geprüft'}" ToolTip="{local:Tr 'Prüfhinweise der markierten Fotos bestätigen'}"
+                          Style="{StaticResource RibbonAction}" local:RibbonDisplay.Icon="{StaticResource IconCheck}" Margin="0" />
+                </StackPanel>
+                <TextBlock Text="{local:Tr 'Prüfliste'}" Style="{StaticResource RibbonCaption}" />
+              </StackPanel>
+            </Border>
+            <StackPanel>
+              <StackPanel Orientation="Horizontal">
+                <Button x:Name="AssignBackButton" Click="AssignBackClick" Content="{local:Tr 'Rückseite zuordnen…'}" ToolTip="{local:Tr 'Ein Einzelbild im Stapel als Rückseite zuordnen'}"
+                        Style="{StaticResource RibbonAction}" local:RibbonDisplay.Icon="{StaticResource IconLink}" />
+                <Button x:Name="SwapSidesButton" Click="SwapSidesClick" Content="{local:Tr 'Seiten tauschen'}" ToolTip="{local:Tr 'Vorder- und Rückseite des ausgewählten Fotos tauschen'}"
+                        Style="{StaticResource RibbonAction}" local:RibbonDisplay.Icon="{StaticResource IconRefresh}" />
+                <Button x:Name="SplitPairButton" Click="SplitPairClick" Content="{local:Tr 'Paar trennen'}" ToolTip="{local:Tr 'Vorder- und Rückseite zu Einzelbildern machen'}"
+                        Style="{StaticResource RibbonAction}" local:RibbonDisplay.Icon="{StaticResource IconSplit}" Margin="0" />
+              </StackPanel>
+              <TextBlock Text="{local:Tr 'Seitenzuordnung'}" Style="{StaticResource RibbonCaption}" />
+            </StackPanel>
+          </StackPanel>
+        </Border>
+      </TabItem>
+      <TabItem Header="{local:Tr '_Ansicht'}" AutomationProperties.Name="{local:Tr 'Ansicht'}">
+        <Border Style="{StaticResource RibbonBand}">
+          <StackPanel Orientation="Horizontal">
+            <Border Style="{StaticResource RibbonGroup}">
+              <StackPanel>
+                <StackPanel Orientation="Horizontal">
+                  <ToggleButton x:Name="ShowBatchesToggle" Content="{local:Tr 'Stapel'}" ToolTip="{local:Tr 'Stapelspalte ein- oder ausblenden'}" Click="ViewChanged"
+                                Style="{StaticResource RibbonToggle}" local:RibbonDisplay.Icon="{StaticResource IconStack}" />
+                  <ToggleButton x:Name="ShowPhotosToggle" Content="{local:Tr 'Fotos'}" ToolTip="{local:Tr 'Fotospalte ein- oder ausblenden'}" Click="ViewChanged"
+                                Style="{StaticResource RibbonToggle}" local:RibbonDisplay.Icon="{StaticResource IconPhoto}" />
+                  <ToggleButton x:Name="ShowMetadataToggle" Content="{local:Tr 'Metadaten'}" ToolTip="{local:Tr 'Metadatenspalte ein- oder ausblenden'}" Click="ViewChanged"
+                                Style="{StaticResource RibbonToggle}" local:RibbonDisplay.Icon="{StaticResource IconMetadata}" Margin="0" />
+                </StackPanel>
+                <TextBlock Text="{local:Tr 'Spalten'}" Style="{StaticResource RibbonCaption}" />
+              </StackPanel>
+            </Border>
+            <Border Style="{StaticResource RibbonGroup}">
+              <StackPanel>
+                <StackPanel Orientation="Horizontal">
+                  <ToggleButton x:Name="ShowDateToggle" Content="{local:Tr 'Datum'}" ToolTip="{local:Tr 'Metadatenfeld Datum ein- oder ausblenden'}" Click="ViewChanged"
+                                Style="{StaticResource RibbonToggle}" local:RibbonDisplay.Icon="{StaticResource IconCalendar}" />
+                  <ToggleButton x:Name="ShowTitleToggle" Content="{local:Tr 'Titel'}" ToolTip="{local:Tr 'Metadatenfeld Titel ein- oder ausblenden'}" Click="ViewChanged"
+                                Style="{StaticResource RibbonToggle}" local:RibbonDisplay.Icon="{StaticResource IconTitle}" />
+                  <ToggleButton x:Name="ShowDescriptionToggle" Content="{local:Tr 'Beschreibung'}" ToolTip="{local:Tr 'Metadatenfeld Beschreibung ein- oder ausblenden'}" Click="ViewChanged"
+                                Style="{StaticResource RibbonToggle}" local:RibbonDisplay.Icon="{StaticResource IconDescription}" />
+                  <ToggleButton x:Name="ShowKeywordsToggle" Content="{local:Tr 'Schlagwörter'}" ToolTip="{local:Tr 'Metadatenfeld Schlagwörter ein- oder ausblenden'}" Click="ViewChanged"
+                                Style="{StaticResource RibbonToggle}" local:RibbonDisplay.Icon="{StaticResource IconKeywords}" Margin="0" />
+                </StackPanel>
+                <TextBlock Text="{local:Tr 'Metadatenfelder'}" Style="{StaticResource RibbonCaption}" />
+              </StackPanel>
+            </Border>
+            <StackPanel>
+              <StackPanel Orientation="Horizontal">
+                <ToggleButton x:Name="AutoLayoutToggle" Content="{local:Tr 'Automatisch anordnen'}" ToolTip="{local:Tr 'Stapel und Fotos passend zur Fensterhöhe automatisch anordnen'}" Click="AutoLayoutChanged"
+                              Style="{StaticResource RibbonToggle}" local:RibbonDisplay.Icon="{StaticResource IconLayout}" />
+                <Button Click="ResetLayoutClick" Content="{local:Tr 'Layout zurücksetzen'}" ToolTip="{local:Tr 'Anordnung und Größen der Bereiche auf das Standardlayout zurücksetzen'}"
+                        Style="{StaticResource RibbonAction}" local:RibbonDisplay.Icon="{StaticResource IconResetLayout}" Margin="0" />
+              </StackPanel>
+              <TextBlock Text="{local:Tr 'Layout'}" Style="{StaticResource RibbonCaption}" />
+            </StackPanel>
+          </StackPanel>
+        </Border>
+      </TabItem>
+      <TabItem Header="{local:Tr '_Einstellungen'}" AutomationProperties.Name="{local:Tr 'Einstellungen'}">
+        <Border Style="{StaticResource RibbonBand}">
+          <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+            <Border Style="{StaticResource RibbonGroup}">
+              <StackPanel>
+                <Button x:Name="OptionsButton" Click="OptionsClick" Content="{local:Tr 'Scanner, Erkennung und Tasten…'}"
+                        ToolTip="{local:Tr 'Einstellungen für Scanner, Bilderkennung und Tastenkürzel öffnen'}" Style="{StaticResource RibbonAction}"
+                        local:RibbonDisplay.Icon="{StaticResource IconSettings}" Margin="0" />
+                <TextBlock Text="{local:Tr 'Programm'}" Style="{StaticResource RibbonCaption}" />
+              </StackPanel>
+            </Border>
+            <StackPanel>
+              <ComboBox x:Name="LanguageList" Width="180" Height="34" SelectedValuePath="Tag" Margin="0"
+                        AutomationProperties.Name="{local:Tr 'Sprache'}" ToolTip="{local:Tr 'Sprache'}"
+                        SelectionChanged="LanguageChanged">
+                <ComboBoxItem Tag="system" Content="{local:Tr 'Windows-Sprache'}" />
+                <ComboBoxItem Tag="de" Content="Deutsch" />
+                <ComboBoxItem Tag="en" Content="English" />
+                <ComboBoxItem Tag="fr" Content="Français" />
+                <ComboBoxItem Tag="es" Content="Español" />
+                <ComboBoxItem Tag="ru" Content="Русский" />
+              </ComboBox>
+              <TextBlock Text="{local:Tr 'Sprache'}" Style="{StaticResource RibbonCaption}" />
+            </StackPanel>
+          </StackPanel>
+        </Border>
+      </TabItem>
+    </TabControl>
+
+    <Grid x:Name="Workspace" Grid.Row="1" Margin="12" Background="Transparent" ClipToBounds="True" AllowDrop="True"
+          SizeChanged="WorkspaceSizeChanged" PreviewDragOver="WorkspaceDragOver" PreviewDragLeave="WorkspaceDragLeave" PreviewDrop="WorkspaceDrop">
+      <Border x:Name="BatchColumn" Background="{StaticResource Panel}" CornerRadius="7" BorderBrush="{StaticResource Line}" BorderThickness="1">
+        <Grid>
+          <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /></Grid.RowDefinitions>
+          <Border x:Name="BatchHeader" Style="{StaticResource DockHeader}" AutomationProperties.Name="{local:Tr 'Stapel andocken'}">
+            <DockPanel><TextBlock DockPanel.Dock="Left" Style="{StaticResource DockGripText}" />
+              <TextBlock Text="{local:Tr 'Stapel'}" Style="{StaticResource Heading}" />
+            </DockPanel>
+          </Border>
+          <ListBox x:Name="BatchList" Grid.Row="1" BorderThickness="0" Margin="8,7,8,8" SelectionChanged="BatchChanged"
+                   PreviewMouseLeftButtonDown="BatchLeftClick" PreviewMouseRightButtonDown="BatchRightClick" ContextMenuOpening="BatchMenuOpening"
+                   ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+            <ListBox.ContextMenu>
+              <ContextMenu>
+                <MenuItem Header="{local:Tr 'Umbenennen…'}" Click="RenameBatchClick" />
+                <MenuItem x:Name="SaveBatchMenuItem" Header="{local:Tr 'Stapel speichern…'}" Click="SaveBatchClick" />
+                <MenuItem x:Name="BatchDateMenuItem" Header="{local:Tr 'Datum für undatierte Fotos…'}" Click="BatchDateClick" />
+                <Separator />
+                <MenuItem Header="{local:Tr 'Stapel löschen…'}" Click="DeleteBatchClick" />
+              </ContextMenu>
+            </ListBox.ContextMenu>
+            <ListBox.ItemTemplate>
+              <DataTemplate>
+                <StackPanel>
+                  <TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                  <TextBlock Text="{Binding Summary}" Style="{StaticResource Label}" />
+                </StackPanel>
+              </DataTemplate>
+            </ListBox.ItemTemplate>
+          </ListBox>
+        </Grid>
+      </Border>
+      <Border x:Name="PhotoColumn" Background="{StaticResource Panel}" CornerRadius="7" BorderBrush="{StaticResource Line}" BorderThickness="1">
+        <Grid>
+          <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /></Grid.RowDefinitions>
+          <Border x:Name="PhotoHeader" Style="{StaticResource DockHeader}" AutomationProperties.Name="{local:Tr 'Fotos andocken'}">
+            <DockPanel>
+              <TextBlock DockPanel.Dock="Left" Style="{StaticResource DockGripText}" />
+              <TextBlock x:Name="SelectionCount" DockPanel.Dock="Right" Style="{StaticResource Label}" VerticalAlignment="Center" />
+              <TextBlock Text="{local:Tr 'Fotos'}" Style="{StaticResource Heading}" />
+            </DockPanel>
+          </Border>
+          <ListBox x:Name="PhotoList" Grid.Row="1" SelectionMode="Extended" BorderThickness="0" Margin="8,7,8,8"
+                   AllowDrop="True" SelectionChanged="PhotoChanged" PreviewMouseLeftButtonDown="PhotoMouseDown"
+                   PreviewMouseRightButtonDown="PhotoRightClick" ContextMenuOpening="PhotoMenuOpening"
+                   PreviewMouseMove="PhotoMouseMove" DragOver="PhotoDragOver" Drop="PhotoDrop"
+                   ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                   VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling">
+            <ListBox.ContextMenu>
+              <ContextMenu>
+                <MenuItem x:Name="BulkMetadataMenuItem" Header="{local:Tr 'Metadaten bearbeiten…'}" Click="BulkMetadataClick" />
+                <Separator />
+                <MenuItem Header="{local:Tr 'Links drehen'}" Click="TurnLeftClick" />
+                <MenuItem Header="{local:Tr 'Rechts drehen'}" Click="TurnRightClick" />
+                <MenuItem x:Name="CropFrontMenu" Header="{local:Tr 'Vorderseite zuschneiden…'}" Click="CropFrontClick" />
+                <MenuItem x:Name="StraightenMenu" Header="{local:Tr 'Vorderseite gerade richten…'}" Click="StraightenFrontClick" />
+                <MenuItem x:Name="ResetFrontMenu" Header="{local:Tr 'Bildkorrektur zurücksetzen'}" Click="ResetFrontClick" />
+                <MenuItem x:Name="MovePhotoUpMenu" Header="{local:Tr 'Nach oben verschieben'}" InputGestureText="Alt+↑" Click="MovePhotoUpClick" />
+                <MenuItem x:Name="MovePhotoDownMenu" Header="{local:Tr 'Nach unten verschieben'}" InputGestureText="Alt+↓" Click="MovePhotoDownClick" />
+                <Separator />
+                <MenuItem x:Name="AssignBackMenu" Header="{local:Tr 'Rückseite zuordnen…'}" Click="AssignBackClick" />
+                <MenuItem x:Name="SwapSidesMenu" Header="{local:Tr 'Seiten tauschen'}" Click="SwapSidesClick" />
+                <MenuItem x:Name="SplitPairMenu" Header="{local:Tr 'Paar trennen'}" Click="SplitPairClick" />
+                <Separator />
+                <MenuItem Header="{local:Tr 'Auswahl speichern…'}" Click="SaveSelectedClick" />
+                <MenuItem Header="{local:Tr 'Aus Stapel löschen…'}" InputGestureText="{local:Tr 'Entf'}" Click="RemoveClick" />
+              </ContextMenu>
+            </ListBox.ContextMenu>
+            <ListBox.ItemTemplate>
+              <DataTemplate>
+                <Grid Height="58">
+                  <Grid.ColumnDefinitions><ColumnDefinition Width="69" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                  <Border Background="#DDE7E7" CornerRadius="3" Margin="0,0,7,0" ClipToBounds="True">
+                    <Image Source="{Binding Thumbnail}" Stretch="Uniform" RenderTransformOrigin="0.5,0.5">
+                      <Image.LayoutTransform><RotateTransform Angle="{Binding Turn}" /></Image.LayoutTransform>
+                    </Image>
+                  </Border>
+                  <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                    <TextBlock Text="{Binding DateLabel}" TextTrimming="CharacterEllipsis" FontWeight="SemiBold" />
+                    <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" Style="{StaticResource Label}" ToolTip="{Binding Name}" />
+                    <TextBlock Text="{Binding ListStatus}" Style="{StaticResource Label}" TextTrimming="CharacterEllipsis"
+                               ToolTip="{Binding ReviewReasonLabel}" />
+                  </StackPanel>
+                </Grid>
+              </DataTemplate>
+            </ListBox.ItemTemplate>
+          </ListBox>
+        </Grid>
+      </Border>
+
+      <Border x:Name="PreviewColumn" Background="#E4EBED" CornerRadius="7" BorderBrush="{StaticResource Line}" BorderThickness="1">
+        <Grid>
+          <Grid.RowDefinitions><RowDefinition Height="44" /><RowDefinition Height="38" /><RowDefinition Height="*" /></Grid.RowDefinitions>
+          <Border Background="#F9FBFB" CornerRadius="7,7,0,0" Padding="12,0" BorderBrush="{StaticResource Line}" BorderThickness="0,0,0,1">
+            <DockPanel VerticalAlignment="Center">
+              <Button x:Name="SideButton" DockPanel.Dock="Right" Click="SideClick" Content="{local:Tr 'Rückseite'}" MinHeight="29" Margin="0" />
+              <TextBlock x:Name="PreviewTitle" Text="{local:Tr 'Vorschau'}" Style="{StaticResource Heading}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+            </DockPanel>
+          </Border>
+          <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="10,4,0,0">
+            <ToggleButton x:Name="CompareButton" Content="{local:Tr 'Beide Seiten'}" ToolTip="{local:Tr 'Vorder- und Rückseite nebeneinander anzeigen'}"
+                          Style="{StaticResource RibbonToggle}" local:RibbonDisplay.Icon="{StaticResource IconSplit}" Click="PreviewModeClick" MinHeight="29" />
+            <ToggleButton x:Name="ZoomButton" Content="100 %" ToolTip="{local:Tr 'Originalpixel anzeigen. Zum Verschieben das Bild ziehen.'}"
+                          Style="{StaticResource RibbonToggle}" local:RibbonDisplay.Icon="{StaticResource IconZoom}" Click="PreviewModeClick" MinHeight="29" />
+          </StackPanel>
+          <Grid Grid.Row="2" Margin="12,8,12,12" ClipToBounds="True">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition x:Name="CompareColumn" Width="0" /></Grid.ColumnDefinitions>
+            <DockPanel>
+              <TextBlock DockPanel.Dock="Top" x:Name="FrontSideLabel" Text="{local:Tr 'Vorderseite'}" Visibility="Collapsed" Margin="0,0,0,4" Style="{StaticResource Label}" />
+              <ScrollViewer x:Name="PreviewScroll" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Disabled">
+                <Image x:Name="PreviewImage" Stretch="Uniform" SnapsToDevicePixels="True" MouseLeftButtonDown="PanStart"
+                       MouseLeftButtonUp="PanEnd" MouseMove="PanMove" />
+              </ScrollViewer>
+            </DockPanel>
+            <DockPanel Grid.Column="1" x:Name="ComparePanel" Visibility="Collapsed" Margin="9,0,0,0">
+              <TextBlock DockPanel.Dock="Top" Text="{local:Tr 'Rückseite'}" Margin="0,0,0,4" Style="{StaticResource Label}" />
+              <ScrollViewer x:Name="CompareScroll" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Disabled">
+                <Image x:Name="CompareImage" Stretch="Uniform" SnapsToDevicePixels="True" MouseLeftButtonDown="PanStart"
+                       MouseLeftButtonUp="PanEnd" MouseMove="PanMove" />
+              </ScrollViewer>
+            </DockPanel>
+            <StackPanel x:Name="EmptyPreview" HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="300">
+              <TextBlock Text="{local:Tr 'Keine Fotos ausgewählt'}" FontSize="21" FontWeight="SemiBold" TextAlignment="Center" />
+              <TextBlock Text="{local:Tr 'Scanne einen Stapel oder öffne einen Bildordner.'}" Style="{StaticResource Label}"
+                         TextWrapping="Wrap" TextAlignment="Center" Margin="0,6,0,0" />
+            </StackPanel>
+            <Border x:Name="StampOverlay" Visibility="Collapsed" HorizontalAlignment="Right" VerticalAlignment="Bottom"
+                    Width="225" MaxHeight="112" Padding="7" Background="#F7FFFFFF" CornerRadius="6" BorderBrush="#7F9A9D" BorderThickness="1">
+              <Grid>
+                <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /></Grid.RowDefinitions>
+                <TextBlock Text="{local:Tr 'Datumsaufdruck'}" Style="{StaticResource Label}" Margin="0,0,0,4" />
+                <Image Grid.Row="1" x:Name="StampImage" Stretch="Uniform" />
+              </Grid>
+            </Border>
+          </Grid>
+        </Grid>
+      </Border>
+
+      <Border x:Name="MetadataColumn" Background="{StaticResource Panel}" CornerRadius="7" BorderBrush="{StaticResource Line}" BorderThickness="1">
+        <DockPanel>
+          <Border x:Name="MetadataHeader" DockPanel.Dock="Top" Style="{StaticResource DockHeader}" AutomationProperties.Name="{local:Tr 'Metadaten andocken'}">
+            <DockPanel><TextBlock DockPanel.Dock="Left" Style="{StaticResource DockGripText}" />
+              <TextBlock Text="{local:Tr 'Metadaten'}" Style="{StaticResource Heading}" />
+            </DockPanel>
+          </Border>
+          <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+          <StackPanel Margin="13" x:Name="MetadataPanel">
+            <StackPanel x:Name="DateField" Margin="0,0,0,10">
+              <TextBlock Text="{local:Tr 'Datum'}" Style="{StaticResource Label}" Margin="0,0,0,3" />
+              <TextBox x:Name="DateBox" AutomationProperties.Name="{local:Tr 'Datum'}" Text="{Binding Date, UpdateSourceTrigger=PropertyChanged}" TextChanged="DateChanged"
+                       GotKeyboardFocus="BeginMetadataEdit" LostKeyboardFocus="EndMetadataEdit" />
+              <TextBlock x:Name="DateHint" Text="{local:Tr 'JJJJ, JJJJ-MM oder JJJJ-MM-TT'}" Style="{StaticResource Label}" Margin="0,3,0,0" />
+              <UniformGrid Columns="2" Margin="0,7,0,0">
+                <StackPanel>
+                  <TextBlock Text="EXIF/XMP" Style="{StaticResource Label}" Margin="0,0,0,3" />
+                  <Button x:Name="UseExifButton" Click="UseExifDateClick" Content="{Binding ExifDateLabel}" ToolTip="{local:Tr 'EXIF-Datum übernehmen'}"
+                          AutomationProperties.Name="{local:Tr 'EXIF-Datum übernehmen'}" Padding="5,3" MinHeight="26" />
+                </StackPanel>
+                <StackPanel>
+                  <TextBlock Text="{local:Tr 'Aufdruck'}" Style="{StaticResource Label}" Margin="0,0,0,3" />
+                  <Button x:Name="UseStampButton" Click="UseStampDateClick" Content="{Binding StampDateLabel}" ToolTip="{local:Tr 'Datum vom Aufdruck übernehmen'}"
+                          AutomationProperties.Name="{local:Tr 'Datum vom Aufdruck übernehmen'}" Padding="5,3" MinHeight="26" Margin="0" />
+                </StackPanel>
+              </UniformGrid>
+            </StackPanel>
+            <StackPanel x:Name="TitleField" Margin="0,0,0,10">
+              <TextBlock Text="{local:Tr 'Titel'}" Style="{StaticResource Label}" Margin="0,0,0,3" />
+              <TextBox AutomationProperties.Name="{local:Tr 'Titel'}" Text="{Binding Title, UpdateSourceTrigger=PropertyChanged}"
+                       GotKeyboardFocus="BeginMetadataEdit" LostKeyboardFocus="EndMetadataEdit" />
+            </StackPanel>
+            <StackPanel x:Name="DescriptionField" Margin="0,0,0,10">
+              <TextBlock Text="{local:Tr 'Beschreibung'}" Style="{StaticResource Label}" Margin="0,0,0,3" />
+              <TextBox AutomationProperties.Name="{local:Tr 'Beschreibung'}" Text="{Binding Description, UpdateSourceTrigger=PropertyChanged}"
+                       AcceptsReturn="True" TextWrapping="Wrap" MinHeight="80" VerticalContentAlignment="Top" VerticalScrollBarVisibility="Auto"
+                       GotKeyboardFocus="BeginMetadataEdit" LostKeyboardFocus="EndMetadataEdit" />
+            </StackPanel>
+            <StackPanel x:Name="KeywordsField" Margin="0,0,0,10">
+              <TextBlock Text="{local:Tr 'Schlagwörter'}" Style="{StaticResource Label}" Margin="0,0,0,3" />
+              <TextBox AutomationProperties.Name="{local:Tr 'Schlagwörter'}" Text="{Binding Keywords, UpdateSourceTrigger=PropertyChanged}"
+                       ToolTip="{local:Tr 'Mehrere Schlagwörter mit Komma trennen.'}" GotKeyboardFocus="BeginMetadataEdit" LostKeyboardFocus="EndMetadataEdit" />
+            </StackPanel>
+            <Separator Margin="0,5,0,12" />
+            <TextBlock Text="{local:Tr 'Rückseite'}" Style="{StaticResource Heading}" />
+            <TextBlock x:Name="PrintValue" Text="{Binding Backprint}" FontSize="18" FontWeight="SemiBold" Margin="0,4,0,2" TextWrapping="Wrap" />
+            <TextBlock x:Name="AnalysisText" Text="{Binding AnalysisLabel}" Style="{StaticResource Label}" TextWrapping="Wrap" Margin="0,2,0,9" />
+            <WrapPanel>
+              <Button x:Name="CropButton" Click="CropClick" Content="{local:Tr 'Ausschnitt wählen'}" Margin="0,0,7,6" />
+              <Button x:Name="RetryButton" Click="RetryClick" Content="{local:Tr 'Neu erkennen'}" Margin="0,0,0,6" />
+            </WrapPanel>
+          </StackPanel>
+          </ScrollViewer>
+        </DockPanel>
+      </Border>
+      <Canvas x:Name="DockOverlay" Panel.ZIndex="10" IsHitTestVisible="False" Visibility="Collapsed">
+        <Border x:Name="DockHighlight" BorderBrush="#397D74" BorderThickness="2" Background="#5B8BCDC0" CornerRadius="5" />
+        <Border x:Name="DockLabel" Background="{StaticResource Accent}" CornerRadius="5" Padding="10,5">
+          <TextBlock x:Name="DockLabelText" Foreground="White" FontWeight="SemiBold" />
+        </Border>
+      </Canvas>
+    </Grid>
+
+    <Border x:Name="ExportResultBar" Grid.Row="2" Visibility="Collapsed" Background="#E7F1EF" BorderBrush="{StaticResource Line}" BorderThickness="0,1,0,0" Padding="12,5">
+      <DockPanel VerticalAlignment="Center">
+        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+          <Button Click="OpenExportFolderClick" Content="{local:Tr 'Ordner öffnen'}" />
+          <Button x:Name="RetryExportButton" Click="RetryExportClick" Content="{local:Tr 'Fehlgeschlagene erneut versuchen'}" />
+          <Button x:Name="ExportDetailsButton" Click="ExportDetailsClick" Content="{local:Tr 'Details…'}" />
+          <Button Click="DismissExportClick" Content="{local:Tr 'Schließen'}" />
+        </StackPanel>
+        <StackPanel VerticalAlignment="Center">
+          <TextBlock x:Name="ExportSummaryText" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+          <TextBlock x:Name="ExportFolderText" Style="{StaticResource Label}" TextTrimming="CharacterEllipsis" />
+        </StackPanel>
+      </DockPanel>
+    </Border>
+    <Border Grid.Row="3" Background="{StaticResource Panel}" BorderBrush="{StaticResource Line}" BorderThickness="0,1,0,0" Padding="14,0">
+      <DockPanel VerticalAlignment="Center">
+        <TextBlock x:Name="ShortcutHint" DockPanel.Dock="Right" Style="{StaticResource Label}" VerticalAlignment="Center" Margin="8,0,0,0" />
+        <Button x:Name="CancelButton" DockPanel.Dock="Right" Click="CancelClick" Content="{local:Tr 'Stopp'}" Visibility="Collapsed" MinHeight="24" Padding="8,2" />
+        <TextBlock x:Name="ReviewProgressText" DockPanel.Dock="Right" Style="{StaticResource Label}" VerticalAlignment="Center" Margin="12,0,12,0" />
+        <TextBlock x:Name="StatusText" Text="{local:Tr 'Bereit'}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+      </DockPanel>
+    </Border>
+  </Grid>
+</Window>

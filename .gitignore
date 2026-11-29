@@ -1,0 +1,8 @@
+.buildtools/
+vendor/
+Testversion/
+Testversion-*/
+Pruefexport-*/
+**/bin/
+**/obj/
+**/*_wpftmp.csproj

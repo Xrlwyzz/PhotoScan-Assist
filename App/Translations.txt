@@ -1,0 +1,380 @@
+# German source | English | French | Spanish | Russian
+_Datei|_File|_Fichier|_Archivo|_Файл
+_Foto|_Photo|_Photo|_Foto|_Фото
+_Stapel|_Batch|_Lot|_Lote|_Пакет
+_Prüfen|Re_view|_Contrôle|_Revisar|_Проверка
+_Ansicht|_View|_Affichage|_Vista|_Вид
+_Einstellungen|_Settings|_Paramètres|_Ajustes|_Настройки
+Datei|File|Fichier|Archivo|Файл
+Foto|Photo|Photo|Foto|Фото
+Fotos|Photos|Photos|Fotos|Фотографии
+Stapel|Batch|Lot|Lote|Пакет
+Prüfen|Review|Contrôle|Revisar|Проверка
+Ansicht|View|Affichage|Vista|Вид
+Einstellungen|Settings|Paramètres|Ajustes|Настройки
+Sprache|Language|Langue|Idioma|Язык
+Windows-Sprache|Windows language|Langue de Windows|Idioma de Windows|Язык Windows
+Ordner öffnen|Open folder|Ouvrir un dossier|Abrir carpeta|Открыть папку
+Ordner öffnen…|Open folder…|Ouvrir un dossier…|Abrir carpeta…|Открыть папку…
+Ordner mit Fotos öffnen|Open a folder of photos|Ouvrir un dossier de photos|Abrir una carpeta con fotos|Открыть папку с фотографиями
+Import|Import|Importation|Importar|Импорт
+TWAIN-Scanner|TWAIN scanner|Scanner TWAIN|Escáner TWAIN|Сканер TWAIN
+TWAIN-Scanner auswählen|Select TWAIN scanner|Choisir le scanner TWAIN|Seleccionar escáner TWAIN|Выбрать сканер TWAIN
+Scanner|Scanner|Scanner|Escáner|Сканер
+Suchen|Find|Rechercher|Buscar|Найти
+Verfügbare TWAIN-Scanner suchen|Find available TWAIN scanners|Rechercher les scanners TWAIN disponibles|Buscar escáneres TWAIN disponibles|Найти доступные сканеры TWAIN
+Scannen|Scan|Numériser|Escanear|Сканировать
+Weiter scannen|Continue scanning|Continuer la numérisation|Seguir escaneando|Продолжить сканирование
+Stopp|Stop|Arrêter|Detener|Остановить
+Arbeitsstand sichern|Save workspace|Enregistrer la session|Guardar sesión|Сохранить сеанс
+Offene Stapel für den nächsten Start sichern|Save open batches for the next start|Enregistrer les lots ouverts pour la prochaine session|Guardar los lotes abiertos para la próxima sesión|Сохранить открытые пакеты для следующего запуска
+Auswahl speichern|Save selection|Enregistrer la sélection|Guardar selección|Сохранить выбранное
+Auswahl speichern…|Save selection…|Enregistrer la sélection…|Guardar selección…|Сохранить выбранное…
+Markierte Fotos als JPEG speichern|Export selected photos as JPEG|Exporter les photos sélectionnées en JPEG|Exportar las fotos seleccionadas como JPEG|Экспортировать выбранные фото в JPEG
+Stapel speichern|Save batch|Enregistrer le lot|Guardar lote|Сохранить пакет
+Stapel speichern…|Save batch…|Enregistrer le lot…|Guardar lote…|Сохранить пакет…
+Alle Fotos im ausgewählten Stapel als JPEG speichern|Export all photos in the selected batch as JPEG|Exporter toutes les photos du lot sélectionné en JPEG|Exportar todas las fotos del lote seleccionado como JPEG|Экспортировать весь выбранный пакет в JPEG
+Alle Fotos im ausgewählten Stapel als JPEG speichern (Strg+S)|Export all photos in the selected batch as JPEG (Ctrl+S)|Exporter toutes les photos du lot sélectionné en JPEG (Ctrl+S)|Exportar todas las fotos del lote seleccionado como JPEG (Ctrl+S)|Экспортировать весь выбранный пакет в JPEG (Ctrl+S)
+Export|Export|Exportation|Exportación|Экспорт
+Bearbeiten|Edit|Modifier|Editar|Правка
+Links drehen|Rotate left|Pivoter à gauche|Girar a la izquierda|Повернуть влево
+Rechts drehen|Rotate right|Pivoter à droite|Girar a la derecha|Повернуть вправо
+Markierte Fotos um 90° nach links drehen|Rotate selected photos 90° left|Pivoter les photos sélectionnées de 90° à gauche|Girar las fotos seleccionadas 90° a la izquierda|Повернуть выбранные фото на 90° влево
+Markierte Fotos um 90° nach rechts drehen|Rotate selected photos 90° right|Pivoter les photos sélectionnées de 90° à droite|Girar las fotos seleccionadas 90° a la derecha|Повернуть выбранные фото на 90° вправо
+Zuschneiden…|Crop…|Recadrer…|Recortar…|Обрезать…
+Vorderseite zuschneiden|Crop front|Recadrer le recto|Recortar anverso|Обрезать лицевую сторону
+Vorderseite zuschneiden…|Crop front…|Recadrer le recto…|Recortar anverso…|Обрезать лицевую сторону…
+Gerade richten…|Straighten…|Redresser…|Enderezar…|Выровнять…
+Vorderseite gerade richten|Straighten front|Redresser le recto|Enderezar anverso|Выровнять лицевую сторону
+Vorderseite gerade richten…|Straighten front…|Redresser le recto…|Enderezar anverso…|Выровнять лицевую сторону…
+Schief eingezogene Vorderseite gerade richten|Straighten a skewed scan|Redresser une numérisation inclinée|Enderezar un escaneo torcido|Выровнять перекошенный скан
+Bildkorrektur zurücksetzen|Reset image corrections|Réinitialiser les corrections|Restablecer correcciones|Сбросить коррекции
+Neu scannen|Rescan|Renumériser|Volver a escanear|Пересканировать
+Ausgewähltes Foto erneut scannen|Rescan the selected photo|Renumériser la photo sélectionnée|Volver a escanear la foto seleccionada|Пересканировать выбранное фото
+Aus Stapel löschen…|Remove from batch…|Retirer du lot…|Quitar del lote…|Удалить из пакета…
+Markierte Fotos aus dem Stapel löschen (Entf)|Remove selected photos from the batch (Delete)|Retirer les photos sélectionnées du lot (Suppr)|Quitar del lote las fotos seleccionadas (Supr)|Удалить выбранные фото из пакета (Del)
+Entf|Delete|Suppr|Supr|Del
+Metadaten|Metadata|Métadonnées|Metadatos|Метаданные
+Metadaten bearbeiten…|Edit metadata…|Modifier les métadonnées…|Editar metadatos…|Изменить метаданные…
+Metadaten der Auswahl…|Selection metadata…|Métadonnées de la sélection…|Metadatos de la selección…|Метаданные выбранных фото…
+Metadaten der markierten Fotos bearbeiten|Edit metadata of the selected photos|Modifier les métadonnées des photos sélectionnées|Editar los metadatos de las fotos seleccionadas|Изменить метаданные выбранных фото
+Rückgängig|Undo|Annuler|Deshacer|Отменить
+Letzte Änderung rückgängig machen (Strg+Z)|Undo the last change (Ctrl+Z)|Annuler la dernière modification (Ctrl+Z)|Deshacer el último cambio (Ctrl+Z)|Отменить последнее изменение (Ctrl+Z)
+Wiederholen|Redo|Rétablir|Rehacer|Повторить
+Rückgängig gemachte Änderung wiederholen (Strg+Y)|Redo the undone change (Ctrl+Y)|Rétablir la modification annulée (Ctrl+Y)|Rehacer el cambio deshecho (Ctrl+Y)|Повторить отменённое изменение (Ctrl+Y)
+Verlauf|History|Historique|Historial|История
+Neuer Stapel|New batch|Nouveau lot|Nuevo lote|Новый пакет
+Einen neuen leeren Stapel anlegen|Create a new empty batch|Créer un nouveau lot vide|Crear un lote vacío|Создать новый пустой пакет
+Umbenennen…|Rename…|Renommer…|Renombrar…|Переименовать…
+Ausgewählten Stapel umbenennen|Rename the selected batch|Renommer le lot sélectionné|Renombrar el lote seleccionado|Переименовать выбранный пакет
+Löschen…|Delete…|Supprimer…|Eliminar…|Удалить…
+Stapel löschen…|Delete batch…|Supprimer le lot…|Eliminar lote…|Удалить пакет…
+Ausgewählten Stapel aus dem Arbeitsstand löschen|Remove the selected batch from the workspace|Retirer le lot sélectionné de la session|Quitar el lote seleccionado de la sesión|Удалить выбранный пакет из сеанса
+Verwalten|Manage|Gérer|Gestionar|Управление
+Fotos im Stapel|Photos in batch|Photos du lot|Fotos del lote|Фотографии в пакете
+Datum für undatierte Fotos…|Date for undated photos…|Date des photos non datées…|Fecha para fotos sin fecha…|Дата для фото без даты…
+Gemeinsames Datum für alle Fotos ohne Datum im Stapel eintragen|Set the same date on all undated photos in the batch|Saisir la même date pour toutes les photos non datées du lot|Asignar la misma fecha a todas las fotos sin fecha del lote|Назначить одну дату всем фото без даты в пакете
+Nur prüfen|Needs review only|À contrôler uniquement|Solo pendientes|Только к проверке
+Fotos mit Prüfhinweis anzeigen|Show photos that need review|Afficher les photos à contrôler|Mostrar fotos pendientes de revisión|Показать фото, требующие проверки
+Nächste Auffälligkeit|Next issue|Point suivant|Siguiente incidencia|Следующее замечание
+Zum nächsten Foto mit Prüfhinweis springen (F8)|Go to the next photo that needs review (F8)|Aller à la photo suivante à contrôler (F8)|Ir a la siguiente foto pendiente de revisión (F8)|Перейти к следующему фото для проверки (F8)
+Geprüft|Mark reviewed|Marquer comme vérifié|Marcar como revisado|Отметить проверенным
+Prüfhinweise der markierten Fotos bestätigen|Confirm review of the selected photos|Confirmer la vérification des photos sélectionnées|Confirmar la revisión de las fotos seleccionadas|Подтвердить проверку выбранных фото
+Prüfliste|Review list|Liste de contrôle|Lista de revisión|Список проверки
+Rückseite zuordnen…|Assign back…|Associer un verso…|Asignar reverso…|Назначить оборот…
+Ein Einzelbild im Stapel als Rückseite zuordnen|Assign an unpaired image in this batch as the back|Associer une image seule du lot comme verso|Asignar una imagen suelta del lote como reverso|Назначить отдельное изображение в пакете оборотом
+Seiten tauschen|Swap sides|Inverser les faces|Intercambiar caras|Поменять стороны
+Vorder- und Rückseite des ausgewählten Fotos tauschen|Swap the front and back of the selected photo|Inverser le recto et le verso de la photo sélectionnée|Intercambiar el anverso y el reverso de la foto seleccionada|Поменять местами лицевую и оборотную стороны выбранного фото
+Paar trennen|Split pair|Séparer la paire|Separar pareja|Разделить пару
+Vorder- und Rückseite zu Einzelbildern machen|Split the front and back into separate images|Séparer le recto et le verso en deux images|Separar el anverso y el reverso en dos imágenes|Разделить лицевую и оборотную стороны на два изображения
+Seitenzuordnung|Pairing|Association|Emparejamiento|Сопоставление сторон
+Stapelspalte ein- oder ausblenden|Show or hide the batch pane|Afficher ou masquer le panneau des lots|Mostrar u ocultar el panel de lotes|Показать или скрыть панель пакетов
+Fotospalte ein- oder ausblenden|Show or hide the photo pane|Afficher ou masquer le panneau des photos|Mostrar u ocultar el panel de fotos|Показать или скрыть панель фотографий
+Metadatenspalte ein- oder ausblenden|Show or hide the metadata pane|Afficher ou masquer le panneau des métadonnées|Mostrar u ocultar el panel de metadatos|Показать или скрыть панель метаданных
+Spalten|Panes|Panneaux|Paneles|Панели
+Datum|Date|Date|Fecha|Дата
+Titel|Title|Titre|Título|Название
+Beschreibung|Description|Description|Descripción|Описание
+Schlagwörter|Keywords|Mots-clés|Palabras clave|Ключевые слова
+Metadatenfelder|Metadata fields|Champs de métadonnées|Campos de metadatos|Поля метаданных
+Metadatenfeld Datum ein- oder ausblenden|Show or hide the date field|Afficher ou masquer le champ Date|Mostrar u ocultar el campo Fecha|Показать или скрыть поле даты
+Metadatenfeld Titel ein- oder ausblenden|Show or hide the title field|Afficher ou masquer le champ Titre|Mostrar u ocultar el campo Título|Показать или скрыть поле названия
+Metadatenfeld Beschreibung ein- oder ausblenden|Show or hide the description field|Afficher ou masquer le champ Description|Mostrar u ocultar el campo Descripción|Показать или скрыть поле описания
+Metadatenfeld Schlagwörter ein- oder ausblenden|Show or hide the keywords field|Afficher ou masquer le champ Mots-clés|Mostrar u ocultar el campo Palabras clave|Показать или скрыть поле ключевых слов
+Automatisch anordnen|Arrange automatically|Disposer automatiquement|Organizar automáticamente|Авторазмещение
+Stapel und Fotos passend zur Fensterhöhe automatisch anordnen|Arrange the batch and photo panes to fit the window height|Disposer les panneaux des lots et des photos selon la hauteur de la fenêtre|Organizar los paneles de lotes y fotos según la altura de la ventana|Разместить панели пакетов и фото по высоте окна
+Layout zurücksetzen|Reset layout|Réinitialiser la disposition|Restablecer la disposición|Сбросить расположение
+Anordnung und Größen der Bereiche auf das Standardlayout zurücksetzen|Restore the default pane sizes and positions|Rétablir les tailles et positions par défaut des panneaux|Restablecer el tamaño y la posición de los paneles|Восстановить размеры и положение панелей по умолчанию
+Layout|Layout|Disposition|Disposición|Расположение
+Programm|Application|Application|Aplicación|Приложение
+Scanner, Erkennung und Tasten…|Scanner, recognition and shortcuts…|Scanner, reconnaissance et raccourcis…|Escáner, reconocimiento y atajos…|Сканер, распознавание и клавиши…
+Einstellungen für Scanner, Bilderkennung und Tastenkürzel öffnen|Open scanner, recognition and shortcut settings|Ouvrir les paramètres du scanner, de reconnaissance et des raccourcis|Abrir los ajustes de escáner, reconocimiento y atajos|Открыть настройки сканера, распознавания и клавиш
+Stapel andocken|Dock the batch pane|Ancrer le panneau des lots|Acoplar el panel de lotes|Закрепить панель пакетов
+Fotos andocken|Dock the photo pane|Ancrer le panneau des photos|Acoplar el panel de fotos|Закрепить панель фотографий
+Metadaten andocken|Dock the metadata pane|Ancrer le panneau des métadonnées|Acoplar el panel de metadatos|Закрепить панель метаданных
+Nach oben verschieben|Move up|Monter|Subir|Переместить вверх
+Nach unten verschieben|Move down|Descendre|Bajar|Переместить вниз
+Vorschau|Preview|Aperçu|Vista previa|Предпросмотр
+Vorderseite|Front|Recto|Anverso|Лицевая сторона
+Rückseite|Back|Verso|Reverso|Оборот
+Beide Seiten|Both sides|Deux faces|Ambas caras|Обе стороны
+Vorder- und Rückseite nebeneinander anzeigen|Show the front and back side by side|Afficher le recto et le verso côte à côte|Mostrar el anverso y el reverso en paralelo|Показать лицевую и оборотную стороны рядом
+Originalpixel anzeigen. Zum Verschieben das Bild ziehen.|Show actual pixels. Drag the image to pan.|Afficher les pixels d’origine. Faites glisser l’image pour la déplacer.|Mostrar los píxeles originales. Arrastra la imagen para moverla.|Показать пиксели оригинала. Перетаскивайте изображение для прокрутки.
+Keine Fotos ausgewählt|No photos selected|Aucune photo sélectionnée|No hay fotos seleccionadas|Фотографии не выбраны
+Scanne einen Stapel oder öffne einen Bildordner.|Scan a batch or open a folder of photos.|Numérisez un lot ou ouvrez un dossier de photos.|Escanea un lote o abre una carpeta con fotos.|Отсканируйте пакет или откройте папку с фото.
+Datumsaufdruck|Date stamp|Date imprimée|Fecha impresa|Отпечаток даты
+Aufdruck|Stamp|Date imprimée|Fecha impresa|Штамп
+EXIF-Datum übernehmen|Use EXIF date|Utiliser la date EXIF|Usar la fecha EXIF|Использовать дату EXIF
+Datum vom Aufdruck übernehmen|Use stamped date|Utiliser la date imprimée|Usar la fecha impresa|Использовать дату со штампа
+JJJJ, JJJJ-MM oder JJJJ-MM-TT|YYYY, YYYY-MM or YYYY-MM-DD|AAAA, AAAA-MM ou AAAA-MM-JJ|AAAA, AAAA-MM o AAAA-MM-DD|ГГГГ, ГГГГ-ММ или ГГГГ-ММ-ДД
+Mehrere Schlagwörter mit Komma trennen.|Separate keywords with commas.|Séparez les mots-clés par des virgules.|Separa las palabras clave con comas.|Разделяйте ключевые слова запятыми.
+Ausschnitt wählen|Select crop|Choisir une zone|Elegir recorte|Выбрать область
+Neu erkennen|Read again|Relire|Leer de nuevo|Распознать снова
+Schließen|Close|Fermer|Cerrar|Закрыть
+Bereit|Ready|Prêt|Listo|Готово
+Details…|Details…|Détails…|Detalles…|Подробности…
+Fehlgeschlagene erneut versuchen|Retry failed photos|Réessayer les photos en échec|Reintentar fotos fallidas|Повторить для фото с ошибками
+Abbrechen|Cancel|Annuler|Cancelar|Отмена
+Verwerfen|Discard|Abandonner|Descartar|Отбросить
+{0} schließen|Close {0}|Fermer {0}|Cerrar {0}|Закрыть {0}
+{0} wird geschlossen …|Closing {0}…|Fermeture de {0}…|Cerrando {0}…|Закрытие {0}…
+Der Arbeitsstand konnte nicht geöffnet werden.{0}{1}|The workspace could not be opened.{0}{1}|Impossible d’ouvrir la session.{0}{1}|No se pudo abrir la sesión.{0}{1}|Не удалось открыть сеанс.{0}{1}
+Ein Foto hat Änderungen ohne aktuellen JPEG-Export.|One photo has changes that have not been exported to JPEG.|Une photo contient des modifications qui n’ont pas été exportées en JPEG.|Una foto tiene cambios sin exportar a JPEG.|В одной фотографии есть изменения, ещё не экспортированные в JPEG.
+{0} Fotos haben Änderungen ohne aktuellen JPEG-Export.|{0} photos have changes that have not been exported to JPEG.|{0} photos contiennent des modifications qui n’ont pas été exportées en JPEG.|{0} fotos tienen cambios sin exportar a JPEG.|Фотографий с изменениями, ещё не экспортированными в JPEG: {0}.
+Mit dem Arbeitsstand kannst du die Stapel beim nächsten Start weiterbearbeiten.|Save the workspace to continue editing the batches next time.|Enregistrez la session pour reprendre la modification des lots au prochain démarrage.|Guarda la sesión para seguir editando los lotes la próxima vez.|Сохраните сеанс, чтобы продолжить работу с пакетами при следующем запуске.
+Foto löschen|Delete photo|Supprimer la photo|Eliminar foto|Удалить фото
+Fotos löschen|Delete photos|Supprimer les photos|Eliminar fotos|Удалить фотографии
+„{0}“ aus dem Stapel löschen?|Remove “{0}” from the batch?|Retirer « {0} » du lot ?|¿Quitar «{0}» del lote?|Удалить «{0}» из пакета?
+{0} markierte Fotos aus dem Stapel löschen?|Remove {0} selected photos from the batch?|Retirer {0} photos sélectionnées du lot ?|¿Quitar {0} fotos seleccionadas del lote?|Удалить выбранные фотографии из пакета ({0})?
+In dieser Sitzung nicht wieder fragen|Don’t ask again this session|Ne plus demander pendant cette session|No volver a preguntar en esta sesión|Больше не спрашивать в этом сеансе
+Löschen|Delete|Supprimer|Eliminar|Удалить
+Wohin sollen die Scans?|Where should the scans go?|Où placer les scans ?|¿Dónde colocar los escaneos?|Куда добавить сканы?
+Fotos zu „{0}“ hinzufügen oder einen neuen Stapel anlegen?|Add photos to “{0}” or create a new batch?|Ajouter les photos à « {0} » ou créer un nouveau lot ?|¿Añadir las fotos a «{0}» o crear un lote nuevo?|Добавить фото в «{0}» или создать новый пакет?
+Hinzufügen|Add|Ajouter|Añadir|Добавить
+Metadaten der Auswahl bearbeiten|Edit selection metadata|Modifier les métadonnées de la sélection|Editar metadatos de la selección|Изменить метаданные выбранных фото
+1 markiertes Foto|1 selected photo|1 photo sélectionnée|1 foto seleccionada|Выбрано фото: 1
+{0} markierte Fotos|{0} selected photos|{0} photos sélectionnées|{0} fotos seleccionadas|Выбрано фото: {0}
+Wähle für jedes Feld, das du bearbeiten möchtest, Ersetzen oder Leeren.|Choose Replace or Clear for each field you want to change.|Choisissez Remplacer ou Vider pour chaque champ à modifier.|Elige Reemplazar o Borrar para cada campo que quieras cambiar.|Выберите «Заменить» или «Очистить» для каждого изменяемого поля.
+Unverändert|Keep|Conserver|Conservar|Оставить
+Ersetzen|Replace|Remplacer|Reemplazar|Заменить
+Leeren|Clear|Vider|Borrar|Очистить
+Unterschiedliche Werte|Different values|Valeurs différentes|Valores distintos|Разные значения
+Mit Kommas trennen|Separate with commas|Séparer par des virgules|Separar con comas|Разделяйте запятыми
+Auf Auswahl anwenden|Apply to selection|Appliquer à la sélection|Aplicar a la selección|Применить к выбранным
+Gib einen neuen Wert ein oder wähle Leeren.|Enter a new value or choose Clear.|Saisissez une nouvelle valeur ou choisissez Vider.|Introduce un nuevo valor o elige Borrar.|Введите новое значение или выберите «Очистить».
+Wert fehlt|Missing value|Valeur manquante|Falta el valor|Нет значения
+Verwende JJJJ, JJJJ-MM oder JJJJ-MM-TT.|Use YYYY, YYYY-MM or YYYY-MM-DD.|Utilisez AAAA, AAAA-MM ou AAAA-MM-JJ.|Usa AAAA, AAAA-MM o AAAA-MM-DD.|Используйте ГГГГ, ГГГГ-ММ или ГГГГ-ММ-ДД.
+Datum prüfen|Check date|Vérifier la date|Revisar fecha|Проверить дату
+Herstellerdialog beim Scannen öffnen|Open the manufacturer’s dialog when scanning|Ouvrir la boîte de dialogue du fabricant à la numérisation|Abrir el cuadro del fabricante al escanear|Открывать диалог производителя при сканировании
+Die Scanart wird im Herstellerdialog gewählt. Bei Duplex die Leerseitenentfernung ausschalten.|Choose the scan mode in the manufacturer’s dialog. For duplex, turn off blank-page removal.|Choisissez le mode dans la boîte de dialogue du fabricant. Pour le recto verso, désactivez la suppression des pages blanches.|Elige el modo en el cuadro del fabricante. Para dúplex, desactiva la eliminación de páginas en blanco.|Выберите режим в диалоге производителя. Для двустороннего сканирования отключите удаление пустых страниц.
+Scanner liefert die Rückseite zuerst|Scanner returns the back first|Le scanner fournit le verso en premier|El escáner entrega primero el reverso|Сканер сначала возвращает оборот
+Vorderseiten automatisch ausrichten|Auto-rotate photo fronts|Orienter automatiquement les rectos|Orientar los anversos automáticamente|Автоматически поворачивать лицевую сторону
+Datum der Rückseite lokal erkennen|Read dates on backs locally|Reconnaître la date au verso en local|Leer localmente la fecha del reverso|Распознавать дату на обороте локально
+Auflösung ohne Herstellerdialog (dpi)|Resolution without manufacturer’s dialog (dpi)|Résolution sans boîte de dialogue du fabricant (ppp)|Resolución sin el cuadro del fabricante (ppp)|Разрешение без диалога производителя (dpi)
+Zweistellige Jahre bis einschließlich dieser Zahl als 2000er lesen|Treat two-digit years up to this number as 2000s|Interpréter les années à deux chiffres jusqu’à ce nombre comme des années 2000|Interpretar los años de dos cifras hasta este número como años 2000|Двузначные годы до этого числа включительно считать годами XXI века
+Tastenfeld anklicken und die gewünschte Taste oder Kombination drücken.|Click a shortcut field and press the key or key combination.|Cliquez sur un champ de raccourci et appuyez sur la touche ou la combinaison souhaitée.|Haz clic en un campo de atajo y pulsa la tecla o combinación deseada.|Щёлкните по полю сочетания и нажмите нужную клавишу или комбинацию.
+Voriges Foto|Previous photo|Photo précédente|Foto anterior|Предыдущее фото
+Nächstes Foto|Next photo|Photo suivante|Foto siguiente|Следующее фото
+Im Uhrzeigersinn drehen|Rotate clockwise|Pivoter dans le sens horaire|Girar en el sentido horario|Повернуть по часовой стрелке
+Gegen den Uhrzeigersinn drehen|Rotate counterclockwise|Pivoter dans le sens antihoraire|Girar en sentido antihorario|Повернуть против часовой стрелки
+Übernehmen|Apply|Appliquer|Aplicar|Применить
+Auflösung 75–1200 dpi, Jahresgrenze 0–99 und vier unterschiedliche Tasten angeben.|Set a resolution of 75–1200 dpi, a year cutoff of 0–99, and four different shortcuts.|Indiquez une résolution de 75 à 1200 ppp, un seuil d’année de 0 à 99 et quatre raccourcis différents.|Indica una resolución de 75 a 1200 ppp, un límite de años de 0 a 99 y cuatro atajos distintos.|Укажите разрешение 75–1200 dpi, границу года 0–99 и четыре разных сочетания клавиш.
+Einstellungen prüfen|Check settings|Vérifier les paramètres|Revisar ajustes|Проверить настройки
+Ordner importieren|Import folder|Importer un dossier|Importar carpeta|Импортировать папку
+Unterordner einbeziehen (je Ordner ein Stapel)|Include subfolders (one batch per folder)|Inclure les sous-dossiers (un lot par dossier)|Incluir subcarpetas (un lote por carpeta)|Включить вложенные папки (один пакет на папку)
+Welche Seiten enthält der Ordner?|Which sides does the folder contain?|Quelles faces le dossier contient-il ?|¿Qué caras contiene la carpeta?|Какие стороны содержит папка?
+Automatisch erkennen|Detect automatically|Détecter automatiquement|Detectar automáticamente|Определить автоматически
+Nur Vorderseiten|Fronts only|Rectos uniquement|Solo anversos|Только лицевая сторона
+Vorderseite, Rückseite im Wechsel|Alternating front and back|Recto et verso en alternance|Anverso y reverso alternados|Чередование: лицевая сторона, оборот
+Rückseite, Vorderseite im Wechsel|Alternating back and front|Verso et recto en alternance|Reverso y anverso alternados|Чередование: оборот, лицевая сторона
+Paare nach Dateiendung (_a/_b, _front/_back)|Pair by filename suffix (_a/_b, _front/_back)|Associer d’après le suffixe du nom (_a/_b, _front/_back)|Emparejar por sufijo de nombre (_a/_b, _front/_back)|Сопоставить по окончанию имени (_a/_b, _front/_back)
+Dateien werden nach Namen sortiert. Ungepaarte Seiten bleiben zur Prüfung sichtbar.|Files are sorted by name. Unpaired sides stay visible for review.|Les fichiers sont triés par nom. Les faces sans paire restent visibles pour vérification.|Los archivos se ordenan por nombre. Las caras sin pareja quedan visibles para su revisión.|Файлы сортируются по имени. Стороны без пары остаются видимыми для проверки.
+Importieren|Import|Importer|Importar|Импортировать
+Bitte die Eingabe prüfen.|Check the value you entered.|Vérifiez la valeur saisie.|Revisa el valor introducido.|Проверьте введённое значение.
+Datumsaufdruck auswählen|Select the date stamp|Sélectionner la date imprimée|Seleccionar la fecha impresa|Выбрать штамп даты
+Ziehe einen Rahmen um das Datum. Die Rückseite lässt sich für die Auswahl drehen.|Draw a box around the date. Rotate the back if needed.|Encadrez la date. Vous pouvez pivoter le verso pour faciliter la sélection.|Dibuja un marco alrededor de la fecha. Puedes girar el reverso si hace falta.|Выделите дату рамкой. При необходимости поверните оборот.
+Ziehe einen Rahmen um den Bildbereich, den du behalten möchtest.|Draw a box around the part of the image you want to keep.|Encadrez la partie de l’image à conserver.|Dibuja un marco alrededor de la parte de la imagen que quieras conservar.|Выделите рамкой часть изображения, которую хотите сохранить.
+Ausschnitt lesen|Read selected area|Lire la zone sélectionnée|Leer el área seleccionada|Распознать выделенную область
+Ausschnitt übernehmen|Apply crop|Appliquer le recadrage|Aplicar recorte|Применить обрезку
+↷ Rechts drehen|↷ Rotate right|↷ Pivoter à droite|↷ Girar a la derecha|↷ Повернуть вправо
+Drehwinkel zum Gerade richten|Straightening angle|Angle de redressement|Ángulo de enderezado|Угол выравнивания
+Rückseite zuordnen|Assign back|Associer un verso|Asignar reverso|Назначить оборот
+Rückseite für „{0}“ wählen.|Choose a back for “{0}”.|Choisissez un verso pour « {0} ».|Elige el reverso de «{0}».|Выберите оборот для «{0}».
+Die bisherige Rückseite wird dabei zum Einzelbild.|The previous back becomes a separate image.|L’ancien verso devient une image à part.|El reverso anterior pasará a ser una imagen aparte.|Прежний оборот станет отдельным изображением.
+Verfügbare Einzelbilder|Available unpaired images|Images seules disponibles|Imágenes sueltas disponibles|Доступные отдельные изображения
+JPEG-Export prüfen|Review JPEG export|Vérifier l’export JPEG|Revisar exportación JPEG|Проверка экспорта JPEG
+Kontrolliere die Dateinamen und wähle den Zielordner.|Review the filenames and choose the destination folder.|Vérifiez les noms de fichiers et choisissez le dossier de destination.|Revisa los nombres de archivo y elige la carpeta de destino.|Проверьте имена файлов и выберите папку назначения.
+Zielordner wählen…|Choose destination folder…|Choisir le dossier de destination…|Elegir carpeta de destino…|Выбрать папку назначения…
+Zielordner|Destination folder|Dossier de destination|Carpeta de destino|Папка назначения
+Zielordner öffnen|Open destination folder|Ouvrir le dossier de destination|Abrir carpeta de destino|Открыть папку назначения
+Zielordner für JPEG-Fotos wählen|Choose a folder for JPEG photos|Choisir un dossier pour les photos JPEG|Elegir la carpeta de fotos JPEG|Выбрать папку для фотографий JPEG
+Zielordner prüfen · {0}|Check the destination folder · {0}|Vérifiez le dossier de destination · {0}|Revisa la carpeta de destino · {0}|Проверьте папку назначения · {0}
+Auch Fotos mit Prüfhinweis exportieren|Also export photos that need review|Exporter aussi les photos à contrôler|Exportar también las fotos pendientes de revisión|Экспортировать также фото, требующие проверки
+Fotos und Dateinamen für den Export|Photos and filenames for export|Photos et noms de fichiers à exporter|Fotos y nombres de archivo para exportar|Фотографии и имена файлов для экспорта
+Dateiname|Filename|Nom de fichier|Nombre de archivo|Имя файла
+Bereite Fotos exportieren|Export ready photos|Exporter les photos prêtes|Exportar fotos listas|Экспортировать готовые фото
+Angezeigte Auswahl exportieren|Export shown selection|Exporter la sélection affichée|Exportar la selección mostrada|Экспортировать показанные фото
+Bereits im Zielordner|Already in destination|Déjà dans le dossier de destination|Ya está en el destino|Уже в папке назначения
+Quelldatei fehlt|Source file missing|Fichier source manquant|Falta el archivo de origen|Исходный файл отсутствует
+Ungültiges Datum|Invalid date|Date incorrecte|Fecha no válida|Недопустимая дата
+Auswertung läuft|Analysis in progress|Analyse en cours|Análisis en curso|Выполняется анализ
+Exportbereit|Ready to export|Prête à exporter|Lista para exportar|Готово к экспорту
+Wird exportiert · {0}|Will export · {0}|Sera exportée · {0}|Se exportará · {0}|Будет экспортировано · {0}
+Zurückgestellt · {0} · {1}|Deferred · {0} · {1}|Reportée · {0} · {1}|Aplazada · {0} · {1}|Отложено · {0} · {1}
+{0} exportbereit · {1} zurückgestellt · {2} bereits im Zielordner|{0} ready to export · {1} deferred · {2} already in destination|À exporter : {0} · reportées : {1} · déjà présentes : {2}|{0} listas · {1} aplazadas · {2} ya en el destino|Готово: {0} · отложено: {1} · уже в папке: {2}
+Exportdetails|Export details|Détails de l’export|Detalles de exportación|Подробности экспорта
+Exportierte Dateien und Fehlermeldungen|Exported files and errors|Fichiers exportés et erreurs|Archivos exportados y errores|Экспортированные файлы и ошибки
+Speichern|Save|Enregistrer|Guardar|Сохранить
+Ordner öffnen… (Strg+O)|Open folder… (Ctrl+O)|Ouvrir un dossier… (Ctrl+O)|Abrir carpeta… (Ctrl+O)|Открыть папку… (Ctrl+O)
+Name|Name|Nom|Nombre|Имя
+1 Foto|1 photo|1 photo|1 foto|1 фото
+{0} Fotos|{0} photos|{0} photos|{0} fotos|Фото: {0}
+{0} markiert|{0} selected|{0} sélectionnées|{0} seleccionadas|Выбрано: {0}
+{0} / {1} wechseln    {2} / {3} drehen|{0} / {1} browse    {2} / {3} rotate|{0} / {1} parcourir    {2} / {3} pivoter|{0} / {1} navegar    {2} / {3} girar|{0} / {1} листать    {2} / {3} поворачивать
+Ohne Datum|No date|Sans date|Sin fecha|Без даты
+Offen|Pending|En attente|Pendiente|Не экспортировано
+Gespeichert|Saved|Enregistrée|Guardada|Сохранено
+Ausrichtung prüfen|Check orientation|Vérifier l’orientation|Revisar orientación|Проверить ориентацию
+Auswertung prüfen|Check analysis|Vérifier l’analyse|Revisar el análisis|Проверить анализ
+Seitenzuordnung prüfen|Check pairing|Vérifier l’association|Revisar emparejamiento|Проверить сопоставление сторон
+Wartet auf Auswertung|Waiting for analysis|En attente d’analyse|A la espera de análisis|Ожидает анализа
+Wird ausgewertet|Analyzing|Analyse en cours|Analizando|Выполняется анализ
+Prüfen · {0}|Review · {0}|À contrôler · {0}|Revisar · {0}|Проверить · {0}
+{0} von {1} ausgewertet · {2} prüfen|{0} of {1} analyzed · {2} to review|{0} sur {1} analysées · {2} à contrôler|{0} de {1} analizadas · {2} por revisar|Проанализировано {0} из {1} · к проверке: {2}
+Datum prüfen · JJJJ, JJJJ-MM oder JJJJ-MM-TT|Check date · YYYY, YYYY-MM or YYYY-MM-DD|Vérifier la date · AAAA, AAAA-MM ou AAAA-MM-JJ|Revisar fecha · AAAA, AAAA-MM o AAAA-MM-DD|Проверить дату · ГГГГ, ГГГГ-ММ или ГГГГ-ММ-ДД
+Keine weiteren Auffälligkeiten in diesem Stapel.|No more issues in this batch.|Plus aucun point à contrôler dans ce lot.|No hay más incidencias en este lote.|В этом пакете больше нет замечаний.
+Die Rückseite fehlt.|The back is missing.|Le verso est manquant.|Falta el reverso.|Оборот отсутствует.
+Die Vorderseite fehlt.|The front is missing.|Le recto est manquant.|Falta el anverso.|Лицевая сторона отсутствует.
+Als Rückseite brauchst du ein weiteres Einzelbild in diesem Stapel. Bestehende Paare kannst du trennen.|Assigning a back requires another unpaired image in this batch. You can split an existing pair.|Il faut une autre image seule dans ce lot pour associer un verso. Vous pouvez séparer une paire existante.|Para asignar un reverso necesitas otra imagen suelta en este lote. Puedes separar una pareja existente.|Чтобы назначить оборот, нужно другое отдельное изображение в этом пакете. Можно разделить существующую пару.
+Rückseite zugeordnet|Back assigned|Verso associé|Reverso asignado|Оборот назначен
+Rückseite zugeordnet.|Back assigned.|Verso associé.|Reverso asignado.|Оборот назначен.
+Vorder- und Rückseite getauscht|Front and back swapped|Recto et verso inversés|Anverso y reverso intercambiados|Лицевая и оборотная стороны поменяны
+Vorder- und Rückseite getauscht.|Front and back swapped.|Recto et verso inversés.|Anverso y reverso intercambiados.|Лицевая и оборотная стороны поменяны.
+Paar in zwei Einzelbilder aufgeteilt.|Pair split into two images.|Paire séparée en deux images.|Pareja separada en dos imágenes.|Пара разделена на два изображения.
+Fotopaar getrennt|Photo pair split|Paire de photos séparée|Pareja separada|Пара фотографий разделена
+Prüfung bestätigt|Review confirmed|Contrôle confirmé|Revisión confirmada|Проверка подтверждена
+EXIF-Datum übernommen|EXIF date applied|Date EXIF appliquée|Fecha EXIF aplicada|Дата EXIF применена
+Fotos umsortiert|Photos reordered|Photos réorganisées|Fotos reordenadas|Порядок фотографий изменён
+Vorderseite zugeschnitten|Front cropped|Recto recadré|Anverso recortado|Лицевая сторона обрезана
+Vorderseite gerade gerichtet|Front straightened|Recto redressé|Anverso enderezado|Лицевая сторона выровнена
+Bildkorrektur zurückgesetzt|Image corrections reset|Corrections réinitialisées|Correcciones restablecidas|Коррекции сброшены
+Vorschau · {0}|Preview · {0}|Aperçu · {0}|Vista previa · {0}|Предпросмотр · {0}
+{0} Seiten aus einem unterbrochenen Scan wiederhergestellt.|Recovered {0} sides from an interrupted scan.|{0} faces récupérées après une interruption de la numérisation.|Se recuperaron {0} caras de un escaneo interrumpido.|Восстановлено сторон из прерванного сканирования: {0}.
+Unterbrochener Scan {0}|Interrupted scan {0}|Numérisation interrompue {0}|Escaneo interrumpido {0}|Прерванное сканирование {0}
+Arbeitsstand konnte nicht gesichert werden · {0}|Could not save workspace · {0}|Impossible d’enregistrer la session · {0}|No se pudo guardar la sesión · {0}|Не удалось сохранить сеанс · {0}
+Arbeitsstand gesichert.|Workspace saved.|Session enregistrée.|Sesión guardada.|Сеанс сохранён.
+Metadaten geändert|Metadata edited|Métadonnées modifiées|Metadatos editados|Метаданные изменены
+Rückgängig · {0}|Undid · {0}|Annulé · {0}|Deshecho · {0}|Отменено · {0}
+Wiederholt · {0}|Redid · {0}|Rétabli · {0}|Rehecho · {0}|Повторено · {0}
+TWAIN-Geräte werden im Hintergrund gesucht …|Looking for TWAIN devices in the background…|Recherche des périphériques TWAIN en arrière-plan…|Buscando dispositivos TWAIN en segundo plano…|Поиск устройств TWAIN в фоновом режиме…
+{0} TWAIN-Gerät(e) verfügbar.|Available TWAIN devices: {0}.|Périphériques TWAIN disponibles : {0}.|Dispositivos TWAIN disponibles: {0}.|Устройств TWAIN доступно: {0}.
+Kein TWAIN-Gerät gefunden. Der Ordnerimport ist verfügbar.|No TWAIN device found. You can still import a folder.|Aucun périphérique TWAIN trouvé. Vous pouvez importer un dossier.|No se encontró un dispositivo TWAIN. Puedes importar una carpeta.|Устройство TWAIN не найдено. Можно импортировать папку.
+TWAIN-Gerätesuche fehlgeschlagen · {0}|TWAIN device search failed · {0}|Échec de la recherche de périphériques TWAIN · {0}|Error al buscar dispositivos TWAIN · {0}|Не удалось найти устройства TWAIN · {0}
+Scanner-Einstellungen konnten nicht gespeichert werden · {0}|Scanner settings could not be saved · {0}|Impossible d’enregistrer les paramètres du scanner · {0}|No se pudieron guardar los ajustes del escáner · {0}|Не удалось сохранить настройки сканера · {0}
+Scan läuft …|Scanning…|Numérisation en cours…|Escaneando…|Сканирование…
+{0} Seiten empfangen …|Received {0} sides…|{0} faces reçues…|Se recibieron {0} caras…|Получено сторон: {0}…
+Der Scanner hat keine Seiten geliefert.|The scanner returned no pages.|Le scanner n’a renvoyé aucune page.|El escáner no devolvió ninguna página.|Сканер не вернул ни одной страницы.
+Scan gestoppt.|Scan stopped.|Numérisation arrêtée.|Escaneo detenido.|Сканирование остановлено.
+Scan unterbrochen.|Scan interrupted.|Numérisation interrompue.|Escaneo interrumpido.|Сканирование прервано.
+{0} Fotos übernommen.|Accepted {0} photos.|{0} photos ajoutées.|Se añadieron {0} fotos.|Добавлено фотографий: {0}.
+{0} Fotos im Stapel.|{0} photos in the batch.|{0} photos dans le lot.|{0} fotos en el lote.|Фотографий в пакете: {0}.
+Eine Seite hat kein Gegenstück.|One side has no match.|Une face n’a pas de paire.|Una cara no tiene pareja.|У одной стороны нет пары.
+Scanart unklar. Seiten einzeln übernommen.|Scan mode unclear. Sides were imported individually.|Mode de numérisation incertain. Les faces ont été ajoutées séparément.|Modo de escaneo incierto. Las caras se añadieron por separado.|Режим сканирования неясен. Стороны добавлены отдельно.
+Der Scan wurde unterbrochen.{0}{1}|Scanning was interrupted.{0}{1}|La numérisation a été interrompue.{0}{1}|El escaneo se interrumpió.{0}{1}|Сканирование прервано.{0}{1}
+Scan-Stapel {0}|Scan batch {0}|Lot numérisé {0}|Lote de escaneo {0}|Пакет сканов {0}
+Stapel {0}|Batch {0}|Lot {0}|Lote {0}|Пакет {0}
+„{0}“ angelegt.|Created “{0}”.|« {0} » créé.|Se creó «{0}».|Создано: «{0}».
+Foto neu scannen|Rescan photo|Renumériser la photo|Volver a escanear la foto|Пересканировать фото
+Foto wird neu gescannt …|Rescanning photo…|Nouvelle numérisation de la photo…|Volviendo a escanear la foto…|Повторное сканирование фото…
+Lege das einzelne Original in den Einzug.|Put the single original in the feeder.|Placez l’original seul dans le chargeur.|Coloca solo el original en el alimentador.|Поместите один оригинал в податчик.
+Wähle im TWAIN-Dialog {0}.|Choose {0} in the TWAIN dialog.|Choisissez le mode {0} dans la boîte TWAIN.|Elige {0} en el cuadro TWAIN.|Выберите режим «{0}» в диалоге TWAIN.
+Soll das ausgewählte Foto neu gescannt werden?|Rescan the selected photo?|Renumériser la photo sélectionnée ?|¿Volver a escanear la foto seleccionada?|Пересканировать выбранное фото?
+Foto ersetzt.|Photo replaced.|Photo remplacée.|Foto sustituida.|Фотография заменена.
+Foto neu gescannt|Photo rescanned|Photo renumérisée|Foto escaneada de nuevo|Фото пересканировано
+Nachscan {0}|Rescan {0}|Nouvelle numérisation {0}|Reescaneo {0}|Повторный скан {0}
+Empfangene Seiten liegen in einem eigenen Nachscan-Stapel.|Received sides are in a separate rescan batch.|Les faces reçues sont dans un lot de renumérisation distinct.|Las caras recibidas están en un lote de reescaneo aparte.|Полученные стороны находятся в отдельном пакете повторного сканирования.
+Für den Austausch wird ein vollständiger Scan des einzelnen Fotos benötigt.|Replacing a photo requires a complete scan of that photo.|Le remplacement exige une numérisation complète de cette photo.|Para sustituir una foto se necesita un escaneo completo de esa foto.|Для замены нужен полный скан одной фотографии.
+Ordner mit Fotos wählen|Choose a folder of photos|Choisir un dossier de photos|Elegir carpeta de fotos|Выбрать папку с фотографиями
+Bildordner wird geprüft …|Checking the image folder…|Vérification du dossier d’images…|Revisando la carpeta de imágenes…|Проверяется папка с изображениями…
+Keine unterstützten Bilddateien gefunden.|No supported image files found.|Aucun fichier image pris en charge trouvé.|No se encontraron archivos de imagen compatibles.|Поддерживаемые изображения не найдены.
+{0} Fotos importiert · {1} mit Rückseite.|Imported {0} photos · {1} with backs.|{0} photos importées · {1} avec verso.|Se importaron {0} fotos · {1} con reverso.|Импортировано фото: {0} · с оборотом: {1}.
+Metadaten konnten nicht eingelesen werden.|Metadata could not be read.|Impossible de lire les métadonnées.|No se pudieron leer los metadatos.|Не удалось прочитать метаданные.
+Rückseite wird gelesen …|Reading the back…|Lecture du verso…|Leyendo el reverso…|Распознаётся оборот…
+Gegenstück fehlt · Zuordnung prüfen|Other side missing · check pairing|Face manquante · vérifier l’association|Falta la otra cara · revisar emparejamiento|Нет второй стороны · проверьте сопоставление
+Scanart unklar · Seite einzeln übernommen|Scan mode unclear · side imported separately|Mode incertain · face ajoutée séparément|Modo incierto · cara añadida por separado|Режим неясен · сторона добавлена отдельно
+Bereit zur Kontrolle|Ready for review|Prête à vérifier|Lista para revisar|Готово к проверке
+Ausrichtung bitte prüfen|Check the orientation|Vérifiez l’orientation|Revisa la orientación|Проверьте ориентацию
+EXIF und Rückseitenaufdruck weichen ab|EXIF date and stamped date differ|La date EXIF et la date imprimée diffèrent|La fecha EXIF y la impresa difieren|Дата EXIF и дата на обороте различаются
+Mehrere Datumsangaben|Multiple dates found|Plusieurs dates détectées|Se encontraron varias fechas|Найдено несколько дат
+Kein eindeutiges Datum erkannt|No clear date found|Aucune date certaine détectée|No se encontró una fecha clara|Однозначная дата не найдена
+Aufdruck erkannt|Stamp recognized|Date imprimée reconnue|Fecha impresa reconocida|Штамп распознан
+Datumsaufdruck wird lokal gelesen …|Reading the date stamp locally…|Lecture locale de la date imprimée…|Leyendo localmente la fecha impresa…|Локальное распознавание штампа даты…
+Das erkannte Datum ist {0}. Soll es den bisherigen Wert ersetzen?|The detected date is {0}. Replace the current value?|La date détectée est {0}. Remplacer la valeur actuelle ?|La fecha detectada es {0}. ¿Sustituir el valor actual?|Распознана дата {0}. Заменить текущее значение?
+Datum für Fotos ohne Datum (JJJJ, JJJJ-MM oder JJJJ-MM-TT)|Date for undated photos (YYYY, YYYY-MM or YYYY-MM-DD)|Date des photos non datées (AAAA, AAAA-MM ou AAAA-MM-JJ)|Fecha para fotos sin fecha (AAAA, AAAA-MM o AAAA-MM-DD)|Дата для фото без даты (ГГГГ, ГГГГ-ММ или ГГГГ-ММ-ДД)
+Stapeldatum|Batch date|Date du lot|Fecha del lote|Дата пакета
+Stapeldatum übernommen|Batch date applied|Date du lot appliquée|Fecha del lote aplicada|Дата пакета применена
+Datum für {0} Foto(s) eingetragen.|Added a date to {0} photos.|Date ajoutée à {0} photos.|Se añadió fecha a {0} fotos.|Дата добавлена к фотографиям: {0}.
+Metadaten übernommen|Metadata applied|Métadonnées appliquées|Metadatos aplicados|Метаданные применены
+Metadaten für ein Foto übernommen.|Metadata applied to one photo.|Métadonnées appliquées à une photo.|Metadatos aplicados a una foto.|Метаданные применены к одному фото.
+Metadaten für {0} Fotos übernommen.|Metadata applied to {0} photos.|Métadonnées appliquées à {0} photos.|Metadatos aplicados a {0} fotos.|Метаданные применены к фотографиям: {0}.
+Stapel umbenennen|Rename batch|Renommer le lot|Renombrar lote|Переименовать пакет
+Stapel umbenannt|Batch renamed|Lot renommé|Lote renombrado|Пакет переименован
+Stapel löschen|Delete batch|Supprimer le lot|Eliminar lote|Удалить пакет
+Stapel gelöscht|Batch deleted|Lot supprimé|Lote eliminado|Пакет удалён
+Stapel „{0}“ aus dem Arbeitsstand löschen?|Remove batch “{0}” from the workspace?|Retirer le lot « {0} » de la session ?|¿Quitar el lote «{0}» de la sesión?|Удалить пакет «{0}» из сеанса?
+Dabei werden die ungespeicherten Daten von {0} Foto(s) verworfen.|This discards unsaved work for {0} photos.|Les modifications non enregistrées de {0} photos seront abandonnées.|Se descartarán los cambios sin guardar de {0} fotos.|Несохранённые изменения будут отброшены для {0} фото.
+Stapel „{0}“ aus dem Arbeitsstand gelöscht.|Removed batch “{0}” from the workspace.|Lot « {0} » retiré de la session.|Se quitó el lote «{0}» de la sesión.|Пакет «{0}» удалён из сеанса.
+Fotos gelöscht|Photos removed|Photos retirées|Fotos eliminadas|Фотографии удалены
+Foto aus dem Stapel gelöscht.|Photo removed from the batch.|Photo retirée du lot.|Foto eliminada del lote.|Фото удалено из пакета.
+{0} Fotos aus dem Stapel gelöscht.|Removed {0} photos from the batch.|{0} photos retirées du lot.|Se eliminaron {0} fotos del lote.|Из пакета удалено фото: {0}.
+Fotos gedreht|Photos rotated|Photos pivotées|Fotos giradas|Фотографии повёрнуты
+Vorgang gestoppt.|Operation stopped.|Opération arrêtée.|Operación detenida.|Операция остановлена.
+Vorgang konnte nicht abgeschlossen werden.|Could not finish the operation.|Impossible de terminer l’opération.|No se pudo completar la operación.|Не удалось завершить операцию.
+Einstellungen speichern|Save settings|Enregistrer les paramètres|Guardar ajustes|Сохранить настройки
+Ein Vorgang läuft. Warte bis er fertig ist oder drücke Stopp.|An operation is in progress. Wait for it to finish or select Stop.|Une opération est en cours. Attendez la fin ou sélectionnez Arrêter.|Hay una operación en curso. Espera a que termine o pulsa Detener.|Выполняется операция. Дождитесь её завершения или нажмите «Остановить».
+{0} im Herstellerdialog. Bei Duplex die Leerseitenentfernung ausschalten.|{0} with the manufacturer’s dialog. Disable blank-page removal for duplex.|{0} avec la boîte du fabricant. Désactivez la suppression des pages blanches en mode recto verso.|{0} con el cuadro del fabricante. Desactiva la eliminación de páginas en blanco para dúplex.|{0} через диалог производителя. В двустороннем режиме отключите удаление пустых страниц.
+{0} im Duplexmodus mit den Programmeinstellungen.|{0} in duplex mode with the app settings.|{0} en mode recto verso avec les paramètres de l’application.|{0} en modo dúplex con los ajustes de la aplicación.|{0} в двустороннем режиме с настройками приложения.
+{0} zu „{1}“ hinzugefügt.|Added {0} to “{1}”.|{0} ajouté(es) à « {1} ».|Se añadieron {0} a «{1}».|Число фото добавленных в «{1}»: {0}.
+Duplex|Duplex|Recto verso|Dúplex|Двусторонний
+Simplex|Simplex|Recto seul|Una cara|Односторонний
+JPEGs werden exportiert …|Exporting JPEGs…|Export des JPEG en cours…|Exportando JPEG…|Экспорт JPEG…
+{0} von {1} Fotos verarbeitet|Processed {0} of {1} photos|{0} photos sur {1} traitées|{0} de {1} fotos procesadas|Обработано фото: {0} из {1}
+Gespeichert · {0}|Saved · {0}|Enregistré · {0}|Guardado · {0}|Сохранено · {0}
+Fehler · {0} · {1}|Error · {0} · {1}|Erreur · {0} · {1}|Error · {0} · {1}|Ошибка · {0} · {1}
+{0} Fotos nach Abbruch offen.|{0} photos still pending after stopping.|{0} photos restent à traiter après l’arrêt.|Quedaron {0} fotos pendientes tras detener la operación.|После остановки осталось фото: {0}.
+{0} gespeichert · {1} bereits vorhanden · {2} zurückgestellt|{0} saved · {1} already present · {2} deferred|Enregistrées : {0} · déjà présentes : {1} · reportées : {2}|{0} guardadas · {1} ya existentes · {2} aplazadas|Сохранено: {0} · уже есть: {1} · отложено: {2}
+{0} fehlgeschlagen|{0} failed|Échecs : {0}|{0} fallidas|Ошибок: {0}
+{0} nach Stopp offen|{0} pending after stopping|{0} en attente après l’arrêt|{0} pendientes tras detener|После остановки осталось: {0}
+Die betroffenen Fotos liegen nicht mehr im Arbeitsstand.|The affected photos are no longer in the workspace.|Les photos concernées ne sont plus dans la session.|Las fotos afectadas ya no están en la sesión.|Этих фотографий больше нет в сеансе.
+Ziehen: Breite ändern · Doppelklick: Standardbreite|Drag to resize · Double-click to restore the default width|Glisser pour régler la largeur · Double-cliquer pour rétablir la largeur par défaut|Arrastra para cambiar el ancho · Doble clic para restaurarlo|Перетащите для изменения ширины · Двойной щелчок для сброса ширины
+Ziehen: Höhe ändern · Doppelklick: Standardhöhe|Drag to resize · Double-click to restore the default height|Glisser pour régler la hauteur · Double-cliquer pour rétablir la hauteur par défaut|Arrastra para cambiar la altura · Doble clic para restaurarla|Перетащите для изменения высоты · Двойной щелчок для сброса высоты
+Breite ändern – {0}|Resize width – {0}|Régler la largeur – {0}|Cambiar ancho – {0}|Изменить ширину – {0}
+Höhe ändern – {0} und {1}|Resize height – {0} and {1}|Régler la hauteur – {0} et {1}|Cambiar altura – {0} y {1}|Изменить высоту – {0} и {1}
+und|and|et|y|и
+Standardlayout wiederhergestellt.|Default layout restored.|Disposition par défaut rétablie.|Disposición predeterminada restaurada.|Расположение по умолчанию восстановлено.
+Links als Spalte|Column on the left|Colonne à gauche|Columna a la izquierda|Столбец слева
+Rechts als Spalte|Column on the right|Colonne à droite|Columna a la derecha|Столбец справа
+Über {0}|Above {0}|Au-dessus de {0}|Encima de {0}|Над панелью «{0}»
+Unter {0}|Below {0}|Au-dessous de {0}|Debajo de {0}|Под панелью «{0}»
+Bereich ausblenden|Hide pane|Masquer le panneau|Ocultar panel|Скрыть панель
+{0} neu angedockt.|Docked {0} in its new position.|Panneau {0} ancré à son nouvel emplacement.|Se acopló {0} en una posición nueva.|Панель «{0}» закреплена на новом месте.
+Als Spalte links außen|Column on the far left|Colonne tout à gauche|Columna en el extremo izquierdo|Крайний левый столбец
+Als Spalte rechts außen|Column on the far right|Colonne tout à droite|Columna en el extremo derecho|Крайний правый столбец
+Links neben {0}|To the left of {0}|À gauche de {0}|A la izquierda de {0}|Слева от панели «{0}»
+Rechts neben {0}|To the right of {0}|À droite de {0}|A la derecha de {0}|Справа от панели «{0}»
+Links von der Vorschau|Left of the preview|À gauche de l’aperçu|A la izquierda de la vista previa|Слева от предпросмотра
+Rechts von der Vorschau|Right of the preview|À droite de l’aperçu|A la derecha de la vista previa|Справа от предпросмотра
+ExifTool fehlt im Programmordner.|ExifTool is missing from the app folder.|ExifTool est absent du dossier de l’application.|Falta ExifTool en la carpeta de la aplicación.|В папке приложения отсутствует ExifTool.
+ExifTool konnte nicht gestartet werden.|ExifTool could not be started.|Impossible de démarrer ExifTool.|No se pudo iniciar ExifTool.|Не удалось запустить ExifTool.
+Ungültiges Datum bei {0}. Verwende JJJJ, JJJJ-MM oder JJJJ-MM-TT.|Invalid date for {0}. Use YYYY, YYYY-MM or YYYY-MM-DD.|Date incorrecte pour {0}. Utilisez AAAA, AAAA-MM ou AAAA-MM-JJ.|Fecha no válida para {0}. Usa AAAA, AAAA-MM o AAAA-MM-DD.|Недопустимая дата для {0}. Используйте ГГГГ, ГГГГ-ММ или ГГГГ-ММ-ДД.
+Der Download von GLM-OCR ist unvollständig.|The GLM-OCR download is incomplete.|Le téléchargement de GLM-OCR est incomplet.|La descarga de GLM-OCR está incompleta.|Модель GLM-OCR загружена не полностью.
+Der lokale Ollama-Dienst konnte nicht gestartet werden.|The local Ollama service could not be started.|Impossible de démarrer le service Ollama local.|No se pudo iniciar el servicio local de Ollama.|Не удалось запустить локальную службу Ollama.
+GLM-OCR lädt · {0} des aktuellen Teils|Downloading GLM-OCR · {0} of the current part|Téléchargement de GLM-OCR · {0} de la partie en cours|Descargando GLM-OCR · {0} de la parte actual|Загрузка GLM-OCR · {0} текущей части
+GLM-OCR lädt erstmals herunter …|Downloading GLM-OCR for the first time…|Premier téléchargement de GLM-OCR…|Descargando GLM-OCR por primera vez…|Первая загрузка GLM-OCR…
+Ollama hat bei der Texterkennung nicht rechtzeitig geantwortet.|Ollama did not finish text recognition in time.|Ollama n’a pas terminé la reconnaissance à temps.|Ollama no terminó el reconocimiento de texto a tiempo.|Ollama не успела завершить распознавание текста.
+Ollama ist nicht erreichbar. Starte Ollama oder installiere die Windows-Version.|Ollama is unavailable. Start Ollama or install the Windows version.|Ollama est indisponible. Démarrez Ollama ou installez la version Windows.|Ollama no está disponible. Inicia Ollama o instala la versión para Windows.|Ollama недоступна. Запустите Ollama или установите версию для Windows.
+Ollama startet …|Starting Ollama…|Démarrage d’Ollama…|Iniciando Ollama…|Запускается Ollama…
+Kein TWAIN-Gerät erreichbar.|No TWAIN device is reachable.|Aucun périphérique TWAIN accessible.|No se puede acceder a ningún dispositivo TWAIN.|Нет доступных устройств TWAIN.
+Bitte einen größeren Ausschnitt markieren.|Select a larger area.|Sélectionnez une zone plus grande.|Selecciona un área mayor.|Выделите область побольше.
+Strg+|Ctrl+|Ctrl+|Ctrl+|Ctrl+
+Umschalt+|Shift+|Maj+|Mayús+|Shift+

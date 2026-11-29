@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <PlatformTarget>x64</PlatformTarget>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Product>PhotoScan Assist</Product>
+    <AssemblyTitle>PhotoScan Assist</AssemblyTitle>
+    <Description>Windows application for scanning and organizing printed photos.</Description>
+    <OrientationModelPath Condition="'$(OrientationModelPath)' == ''">../vendor/orientation-v2.onnx</OrientationModelPath>
+    <OrientationModelPath Condition="!Exists('$(OrientationModelPath)') And Exists('../../Foto-Drehtest/.runtime/orientation-v2.onnx')">../../Foto-Drehtest/.runtime/orientation-v2.onnx</OrientationModelPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Translations.txt" LogicalName="FotoStapel.Translations.txt" />
+    <PackageReference Include="NAPS2.Sdk" Version="1.3.0" />
+    <PackageReference Include="NAPS2.Sdk.Worker.Win32" Version="1.3.0" />
+    <PackageReference Include="NAPS2.Images.Wpf" Version="1.3.0" />
+    <PackageReference Include="Microsoft.ML.OnnxRuntime" Version="1.23.2" />
+    <Content Include="$(OrientationModelPath)" Condition="Exists('$(OrientationModelPath)')" Link="Models/orientation-v2.onnx"
+             CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="../vendor/exiftool/**/*" Link="Tools/ExifTool/%(RecursiveDir)%(Filename)%(Extension)"
+             CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>
