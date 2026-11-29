@@ -6,29 +6,40 @@ public partial class MainWindow
 {
     private string _lastExportFolder = "";
     private string _lastExportSummary = "";
+    private string? _lastExportTemplate;
     private Photo[] _lastExportFailures = [];
     private string[] _lastExportDetails = [];
 
-    private async Task SaveAsync(Photo[] photos)
+    private void FileNameOptionsClick(object sender, RoutedEventArgs e)
+    {
+        if (_operation is not null || _closing) return;
+        if (Dialogs.EditExportNameTemplate(this, _options.ExportNameTemplate) is not string template) return;
+        _options = _options with { ExportNameTemplate = template };
+        SaveOptions();
+    }
+
+    private async Task SaveAsync(Photo[] photos, string? nameTemplate = null, string? folder = null)
     {
         if (_operation is not null || _closing || photos.Length == 0) return;
-        if (Dialogs.ReviewExport(this, photos, _options.ExportFolder) is not { } plan) return;
+        var selection = photos.ToHashSet();
+        var batchNames = _batches.SelectMany(batch => batch.Photos.Where(selection.Contains)
+            .Select(photo => (Photo: photo, BatchName: batch.Name))).ToDictionary(entry => entry.Photo, entry => entry.BatchName);
+        if (Dialogs.ReviewExport(this, photos, batchNames, folder ?? _options.ExportFolder,
+            nameTemplate ?? _options.ExportNameTemplate) is not { } plan) return;
         _options = _options with { ExportFolder = plan.Folder };
         await RunOperationAsync("JPEGs werden exportiert …", async token =>
         {
-            int saved = 0, visited = 0, next = 1;
+            int saved = 0, visited = 0;
             var failed = new List<Photo>();
             var details = new List<string>();
+            var plannedNames = plan.Items.Select(item => item.FileName).ToHashSet(StringComparer.OrdinalIgnoreCase);
             foreach (var item in plan.Items)
             {
                 if (token.IsCancellationRequested) break;
-                int sequence = Math.Max(item.Number, next);
                 try
                 {
-                    string path = await Task.Run(() => _services.Exporter.SaveAsync(item.Snapshot, plan.Folder, sequence, token), token);
-                    item.Photo.RecordExport(path, item.Snapshot.State);
-                    string written = Path.GetFileNameWithoutExtension(path);
-                    if (int.TryParse(written.AsSpan(written.LastIndexOf('_') + 1), out int last)) next = last == int.MaxValue ? last : last + 1;
+                    string path = await Task.Run(() => _services.Exporter.SaveAsync(item.Snapshot, plan.Folder, item.FileName, token, plannedNames), token);
+                    item.Photo.RecordExport(path, item.Snapshot, plan.NameTemplate);
                     saved++;
                     details.Add($"Gespeichert · {Path.GetFileName(path)}");
                 }
@@ -49,17 +60,18 @@ public partial class MainWindow
             details.AddRange(plan.Deferred);
             string summary = L.Combine($"{saved} gespeichert · {plan.AlreadySaved} bereits vorhanden · {plan.Deferred.Length} zurückgestellt",
                 failed.Count > stopped ? $"{failed.Count - stopped} fehlgeschlagen" : "", stopped > 0 ? $"{stopped} nach Stopp offen" : "");
-            SetExportResult(plan.Folder, summary, details.ToArray(), failed.ToArray(), visible: true);
+            SetExportResult(plan.Folder, summary, details.ToArray(), failed.ToArray(), visible: true, nameTemplate: plan.NameTemplate.Text);
             SaveWorkingSession();
             SaveOptions();
         });
     }
 
-    private void SetExportResult(string folder, string summary, string[] details, Photo[] failures, bool visible)
+    private void SetExportResult(string folder, string summary, string[] details, Photo[] failures, bool visible, string? nameTemplate)
     {
         _lastExportFolder = folder;
         _lastExportDetails = details;
         _lastExportFailures = failures;
+        _lastExportTemplate = nameTemplate;
         ExportFolderText.Text = folder;
         ExportFolderText.ToolTip = folder;
         _lastExportSummary = summary;
@@ -83,7 +95,7 @@ public partial class MainWindow
             (photo, location: new PhotoLocation(batchIndex, index)))).Where(entry => failed.Contains(entry.photo))
             .Select(entry => entry.location).ToArray();
         return new ExportResultState(_lastExportFolder, _lastExportSummary, _lastExportDetails,
-            locations, ExportResultBar.Visibility == Visibility.Visible);
+            locations, ExportResultBar.Visibility == Visibility.Visible, _lastExportTemplate);
     }
 
     private void RestoreExportResult(ExportResultState result)
@@ -91,7 +103,7 @@ public partial class MainWindow
         var failures = result.Failures.Where(location => location.Batch >= 0 && location.Batch < _batches.Count &&
             location.Photo >= 0 && location.Photo < _batches[location.Batch].Photos.Count)
             .Select(location => _batches[location.Batch].Photos[location.Photo]).ToArray();
-        SetExportResult(result.Folder, result.Summary, result.Details, failures, result.Visible);
+        SetExportResult(result.Folder, result.Summary, result.Details, failures, result.Visible, result.NameTemplate);
     }
 
     private void OpenExportFolderClick(object sender, RoutedEventArgs e)
@@ -109,7 +121,7 @@ public partial class MainWindow
             SetStatus("Die betroffenen Fotos liegen nicht mehr im Arbeitsstand.");
             return;
         }
-        await SaveAsync(ready);
+        await SaveAsync(ready, _lastExportTemplate, _lastExportFolder);
     }
 
     private void ExportDetailsClick(object sender, RoutedEventArgs e) => Dialogs.ExportDetails(this, _lastExportDetails);

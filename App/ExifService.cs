@@ -142,31 +142,38 @@ internal sealed class ExifService(string scratch)
 }
 
 internal sealed record ExportPhoto(string Front, int Turn, PhotoDate? Date, PhotoDate? OriginalDate,
-    string? OriginalExifTime, string Title, string Description, string Keywords, string Backprint, PhotoExportState State)
+    string? OriginalExifTime, string Title, string Description, string Keywords, string Backprint, PhotoExportState State,
+    string OriginalFileName, string BatchName)
 {
-    public static ExportPhoto From(Photo photo)
+    public static ExportPhoto From(Photo photo, string batchName = "")
     {
         if (!PhotoDate.TryParse(photo.Date, out var date))
             throw new FormatException($"Ungültiges Datum bei {photo.Name}. Verwende JJJJ, JJJJ-MM oder JJJJ-MM-TT.");
         return new ExportPhoto(photo.Front, photo.Turn, date, photo.OriginalDate, photo.OriginalExifTime,
-            photo.Title, photo.Description, photo.Keywords, photo.Backprint, photo.ExportState());
+            photo.Title, photo.Description, photo.Keywords, photo.Backprint, photo.ExportState(),
+            SessionStore.IsCapturedPhoto(photo.Front) ? "" : Path.GetFileNameWithoutExtension(photo.Front), batchName);
     }
-
-    public string FileName(int number) => $"{Date?.ToString() ?? "undatiert"}_{number:0000}.jpg";
 }
 
 internal sealed class Exporter(ExifService exif)
 {
-    public static int NextNumber(string directory)
+    public static HashSet<string> ExistingNames(string directory) =>
+        Directory.EnumerateFileSystemEntries(directory).Select(Path.GetFileName).OfType<string>().ToHashSet(StringComparer.OrdinalIgnoreCase);
+
+    public static long NextNumber(IEnumerable<string> names)
     {
-        var matches = Directory.EnumerateFiles(directory, "*.jpg").Select(Path.GetFileNameWithoutExtension)
+        var matches = names.Where(name => name.EndsWith(".jpg", StringComparison.OrdinalIgnoreCase)).Select(Path.GetFileNameWithoutExtension)
             .Select(name => Regex.Match(name ?? "", @"_(\d+)$"))
-            .Where(match => match.Success && int.TryParse(match.Groups[1].Value, out _))
-            .Select(match => int.Parse(match.Groups[1].Value, CultureInfo.InvariantCulture));
+            .Where(match => match.Success && long.TryParse(match.Groups[1].Value, NumberStyles.None, CultureInfo.InvariantCulture, out _))
+            .Select(match => long.Parse(match.Groups[1].Value, CultureInfo.InvariantCulture));
         return checked(matches.DefaultIfEmpty().Max() + 1);
     }
 
-    public async Task<string> SaveAsync(ExportPhoto photo, string directory, int number, CancellationToken cancellation)
+    public Task<string> SaveAsync(ExportPhoto photo, string directory, long number, CancellationToken cancellation) =>
+        SaveAsync(photo, directory, ExportFileNameTemplate.Default.Reserve(photo, ExistingNames(directory), ref number), cancellation);
+
+    public async Task<string> SaveAsync(ExportPhoto photo, string directory, string fileName, CancellationToken cancellation,
+        IReadOnlySet<string>? plannedNames = null)
     {
         string staging = Path.Combine(directory, $".photoscan-{Guid.NewGuid():N}.jpg");
         try
@@ -180,16 +187,22 @@ internal sealed class Exporter(ExifService exif)
             if (reencode) BitmapTools.SaveJpeg(image, staging);
             else File.Copy(photo.Front, staging);
             await exif.WriteAsync(photo, staging, reencode, image.Width, image.Height, cancellation);
-            cancellation.ThrowIfCancellationRequested();
+            string candidate = fileName;
+            long suffix = 1;
             while (true)
             {
-                string target = Path.Combine(directory, photo.FileName(number));
+                cancellation.ThrowIfCancellationRequested();
+                string target = Path.Combine(directory, candidate);
                 try
                 {
                     File.Move(staging, target, overwrite: false);
                     return target;
                 }
-                catch (IOException) when (File.Exists(target)) { number = checked(number + 1); }
+                catch (IOException) when (File.Exists(target) || Directory.Exists(target))
+                {
+                    do { candidate = ExportFileNameTemplate.WithSuffix(fileName, suffix++); }
+                    while (plannedNames?.Contains(candidate) == true);
+                }
             }
         }
         finally { File.Delete(staging); }

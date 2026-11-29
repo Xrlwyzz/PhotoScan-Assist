@@ -23,6 +23,7 @@ internal sealed record AppOptions
     public string ScannerId { get; init; } = "";
     public SavedScanner[]? CachedScanners { get; init; }
     public string ExportFolder { get; init; } = "";
+    public string ExportNameTemplate { get; init; } = ExportFileNameTemplate.DefaultText;
     public string Language { get; init; } = "system";
     public bool ShowBatches { get; init; } = true;
     public bool ShowPhotos { get; init; } = true;

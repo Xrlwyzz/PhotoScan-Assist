@@ -311,6 +311,14 @@
                 <TextBlock Text="{local:Tr 'Programm'}" Style="{StaticResource RibbonCaption}" />
               </StackPanel>
             </Border>
+            <Border Style="{StaticResource RibbonGroup}">
+              <StackPanel>
+                <Button Click="FileNameOptionsClick" Content="{local:Tr 'Dateinamen…'}"
+                        ToolTip="{local:Tr 'Standardvorlage für Dateinamen festlegen'}" Style="{StaticResource RibbonAction}"
+                        local:RibbonDisplay.Icon="{StaticResource IconSave}" Margin="0" />
+                <TextBlock Text="{local:Tr 'Export'}" Style="{StaticResource RibbonCaption}" />
+              </StackPanel>
+            </Border>
             <StackPanel>
               <ComboBox x:Name="LanguageList" Width="180" Height="34" SelectedValuePath="Tag" Margin="0"
                         AutomationProperties.Name="{local:Tr 'Sprache'}" ToolTip="{local:Tr 'Sprache'}"

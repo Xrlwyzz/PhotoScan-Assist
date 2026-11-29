@@ -8,12 +8,13 @@ using Microsoft.Win32;
 namespace PhotoScan;
 
 internal sealed record ExportRow(string Source, string Status, string FileName);
-internal sealed record ExportItem(Photo Photo, ExportPhoto Snapshot, int Number);
-internal sealed record ExportPlan(string Folder, ExportItem[] Items, int AlreadySaved, string[] Deferred);
+internal sealed record ExportItem(Photo Photo, ExportPhoto Snapshot, string FileName);
+internal sealed record ExportPlan(string Folder, ExportItem[] Items, int AlreadySaved, string[] Deferred, ExportFileNameTemplate NameTemplate);
 
 internal static partial class Dialogs
 {
-    public static ExportPlan? ReviewExport(Window owner, Photo[] photos, string previousFolder)
+    public static ExportPlan? ReviewExport(Window owner, Photo[] photos, IReadOnlyDictionary<Photo, string> batchNames,
+        string previousFolder, string? defaultTemplate)
     {
         var (dialog, form) = Form(owner, "JPEG-Export prüfen", 840);
         Label(form, "Kontrolliere die Dateinamen und wähle den Zielordner.");
@@ -25,6 +26,7 @@ internal static partial class Dialogs
         AutomationProperties.SetName(folderBox, L.Text("Zielordner"));
         folderRow.Children.Add(folderBox);
         form.Children.Add(folderRow);
+        var templateBox = ExportTemplateField(dialog, form, defaultTemplate);
         var include = Check(form, "Auch Fotos mit Prüfhinweis exportieren", false);
         var summary = new TextBlock { TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 6, 0, 5) };
         AutomationProperties.SetLiveSetting(summary, AutomationLiveSetting.Polite);
@@ -44,14 +46,14 @@ internal static partial class Dialogs
 
         ExportPlan? plan = null;
         string? folderError = null;
-        int startNumber = 1;
+        var existingNames = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         var accept = Buttons(dialog, form, "Bereite Fotos exportieren", () => plan is { Items.Length: > 0 } && Directory.Exists(plan.Folder));
         void LoadFolder()
         {
-            startNumber = 1;
+            existingNames.Clear();
             folderError = null;
             if (folderBox.Text.Length == 0) return;
-            try { startNumber = Exporter.NextNumber(folderBox.Text); }
+            try { existingNames = Exporter.ExistingNames(folderBox.Text); }
             catch (Exception error) when (error is IOException or UnauthorizedAccessException or OverflowException)
             {
                 folderError = L.Format("Zielordner prüfen · {0}", error.Message);
@@ -60,14 +62,32 @@ internal static partial class Dialogs
 
         void Rebuild()
         {
-            int already = 0, number = startNumber;
+            plan = null;
+            accept.IsEnabled = false;
+            if (!ExportFileNameTemplate.TryParse(templateBox.Text, out var template, out string templateError))
+            {
+                summary.Text = templateError;
+                list.ItemsSource = null;
+                return;
+            }
+            int already = 0;
+            long number;
+            try { number = template.IsDefault ? Exporter.NextNumber(existingNames) : 1; }
+            catch (OverflowException)
+            {
+                summary.Text = L.Text("Für diese Vorlage ist keine weitere laufende Nummer verfügbar.");
+                list.ItemsSource = null;
+                return;
+            }
+            var reservedNames = new HashSet<string>(existingNames, StringComparer.OrdinalIgnoreCase);
             var rows = new List<ExportRow>();
             var items = new List<ExportItem>();
             var deferred = new List<string>();
             foreach (var photo in photos)
             {
                 string reason;
-                if (folderBox.Text.Length > 0 && photo.SavedIn(folderBox.Text))
+                string batchName = batchNames.GetValueOrDefault(photo) ?? "";
+                if (folderBox.Text.Length > 0 && photo.SavedIn(folderBox.Text, template, batchName))
                 {
                     already++;
                     rows.Add(new ExportRow(photo.Name, L.Text("Bereits im Zielordner"), Path.GetFileName(photo.ExportedPath) ?? ""));
@@ -79,17 +99,24 @@ internal static partial class Dialogs
                 else if (photo.NeedsReview && include.IsChecked != true) reason = photo.ReviewReason;
                 else
                 {
-                    var snapshot = ExportPhoto.From(photo);
-                    items.Add(new ExportItem(photo, snapshot, number));
+                    var snapshot = ExportPhoto.From(photo, batchName);
+                    string fileName;
+                    try { fileName = template.Reserve(snapshot, reservedNames, ref number); }
+                    catch (OverflowException)
+                    {
+                        summary.Text = L.Text("Für diese Vorlage ist keine weitere laufende Nummer verfügbar.");
+                        list.ItemsSource = rows;
+                        return;
+                    }
+                    items.Add(new ExportItem(photo, snapshot, fileName));
                     rows.Add(new ExportRow(photo.Name, photo.NeedsReview ? L.Format("Wird exportiert · {0}", photo.ReviewReasonLabel) :
-                        L.Text("Exportbereit"), snapshot.FileName(number)));
-                    if (number < int.MaxValue) number++;
+                        L.Text("Exportbereit"), fileName));
                     continue;
                 }
                 rows.Add(new ExportRow(photo.Name, L.Text(reason), "—"));
                 deferred.Add($"Zurückgestellt · {photo.Name} · {reason}");
             }
-            plan = new ExportPlan(folderBox.Text, items.ToArray(), already, deferred.ToArray());
+            plan = new ExportPlan(folderBox.Text, items.ToArray(), already, deferred.ToArray(), template);
             list.ItemsSource = rows;
             summary.Text = folderError ?? L.Format("{0} exportbereit · {1} zurückgestellt · {2} bereits im Zielordner", items.Count, deferred.Count, already);
             accept.IsEnabled = items.Count > 0 && folderBox.Text.Length > 0 && folderError is null;
@@ -107,6 +134,7 @@ internal static partial class Dialogs
         };
         include.Checked += (_, _) => Rebuild();
         include.Unchecked += (_, _) => Rebuild();
+        templateBox.TextChanged += (_, _) => Rebuild();
         int finished = photos.Count(photo => photo.AnalysisFinished);
         var refresh = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(350) };
         refresh.Tick += (_, _) =>

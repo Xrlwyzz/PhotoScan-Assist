@@ -81,7 +81,7 @@ public partial class App : Application
                 sample.Title = "EXIF-Prüfung";
                 sample.Description = "Zeile 1\nZeile 2 mit Umlaut ö";
                 sample.Keywords = "Test, PhotoScan";
-                string exported = await services.Exporter.SaveAsync(ExportPhoto.From(sample), result, Exporter.NextNumber(result), stop.Token);
+                string exported = await services.Exporter.SaveAsync(ExportPhoto.From(sample), result, Exporter.NextNumber(Exporter.ExistingNames(result)), stop.Token);
                 string exportedAgain = await services.Exporter.SaveAsync(ExportPhoto.From(sample), result, 1, stop.Token);
                 var readback = await services.Exif.ReadAsync(exported, stop.Token);
                 using var output = BitmapTools.Load(exported, out ushort orientation);
@@ -93,7 +93,7 @@ public partial class App : Application
                     exported == exportedAgain || orientation != 1)
                     throw new InvalidDataException("Exportprüfung lieferte unerwartete Metadaten.");
                 sample.Date = "2000-09-01";
-                string complete = await services.Exporter.SaveAsync(ExportPhoto.From(sample), result, Exporter.NextNumber(result), stop.Token);
+                string complete = await services.Exporter.SaveAsync(ExportPhoto.From(sample), result, Exporter.NextNumber(Exporter.ExistingNames(result)), stop.Token);
                 var completeReadback = await services.Exif.ReadAsync(complete, stop.Token);
                 Record(new { fullDateExport = Path.GetFileName(complete), completeReadback.ExifTime });
                 if (completeReadback.ExifTime is null || !completeReadback.ExifTime.StartsWith("2000:09:01", StringComparison.Ordinal))

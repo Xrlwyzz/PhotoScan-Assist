@@ -4,7 +4,8 @@ namespace PhotoScan;
 
 internal sealed record BatchState(string Name, PhotoState[] Photos);
 internal sealed record PhotoLocation(int Batch, int Photo);
-internal sealed record ExportResultState(string Folder, string Summary, string[] Details, PhotoLocation[] Failures, bool Visible);
+internal sealed record ExportResultState(string Folder, string Summary, string[] Details, PhotoLocation[] Failures, bool Visible,
+    string? NameTemplate = null);
 internal sealed record SessionState(BatchState[] Batches, string[] CommittedCaptures, int SelectedBatch, int SelectedPhoto,
     int BatchNumber, ExportResultState? Export = null);
 
@@ -51,6 +52,15 @@ internal sealed class SessionStore : IDisposable
     }
 
     public string CreateCapture() => Directory.CreateDirectory(Path.Combine(_captures, $"scan-{Guid.NewGuid():N}")).FullName;
+
+    public static bool IsCapturedPhoto(string path)
+    {
+        string? capture = Path.GetDirectoryName(Path.GetFullPath(path));
+        if (capture is null || !string.Equals(Path.GetDirectoryName(capture), Path.Combine(ProfilePaths.Workspace, "Scans"),
+            StringComparison.OrdinalIgnoreCase)) return false;
+        string name = Path.GetFileName(capture);
+        return name.StartsWith("scan-", StringComparison.OrdinalIgnoreCase) && Guid.TryParseExact(name[5..], "N", out _);
+    }
 
     public IEnumerable<(string Id, string[] Pages)> UnfinishedCaptures(IReadOnlySet<string> committed)
     {

@@ -77,7 +77,7 @@ internal sealed record PhotoChanges(string Date, string Title, string Descriptio
 internal sealed record PhotoExportState(string Front, string? Back, string Date, string Title, string Description,
     string Keywords, int Turn, ImageCorrections Corrections, string Backprint, PhotoDate? OriginalDate, string? OriginalExifTime);
 
-internal sealed record PhotoExportRecord(string Path, PhotoExportState State);
+internal sealed record PhotoExportRecord(string Path, PhotoExportState State, string? NameTemplate = null, string? BatchName = null);
 
 internal sealed record PhotoState(string Front, string? Back, bool MissingBack, bool ScanModeUnclear, PhotoChanges Changes,
     PhotoDate? OriginalDate, string? OriginalExifTime, PhotoDate? SuggestedDate, string Backprint, StampRegion? StampRegion,
@@ -295,15 +295,18 @@ internal sealed class Photo : Notify
         RefreshReview();
     }
 
-    public bool SavedIn(string folder) => !Dirty && _export is not null && File.Exists(_export.Path) &&
-        string.Equals(Path.GetDirectoryName(_export.Path), folder, StringComparison.OrdinalIgnoreCase);
+    public bool SavedIn(string folder, ExportFileNameTemplate template, string batchName) =>
+        !Dirty && _export is not null && File.Exists(_export.Path) &&
+        string.Equals(Path.GetDirectoryName(_export.Path), folder, StringComparison.OrdinalIgnoreCase) &&
+        (_export.NameTemplate ?? ExportFileNameTemplate.DefaultText) == template.Text &&
+        (!template.UsesBatch || _export.BatchName == batchName);
 
     public PhotoExportState ExportState() => new(Front, Back, Date, Title, Description, Keywords, Turn,
         Corrections, Backprint, OriginalDate, OriginalExifTime);
 
-    public void RecordExport(string path, PhotoExportState state)
+    public void RecordExport(string path, ExportPhoto photo, ExportFileNameTemplate template)
     {
-        _export = new PhotoExportRecord(path, state);
+        _export = new PhotoExportRecord(path, photo.State, template.Text, template.UsesBatch ? photo.BatchName : null);
         Raise(nameof(Dirty));
         Raise(nameof(State));
         Raise(nameof(ListStatus));
