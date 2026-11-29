@@ -1,6 +1,6 @@
 # PhotoScan Assist
 
-PhotoScan Assist is a Windows desktop app for digitizing printed photos. It scans through TWAIN, pairs the front and back of each print, suggests a date from the back, and suggests the orientation of the front. You can review the results, correct pairings and image geometry, edit metadata across a selection, and export JPEGs with date-based filenames.
+PhotoScan Assist is a Windows desktop app for digitizing printed photos. It scans through TWAIN, pairs the front and back of each print, suggests a date from the back, and suggests the orientation of the front using locally installed AI models. You can review the results, correct pairings and image geometry, edit metadata across a selection, and export JPEGs with date-based filenames.
 
 ## Use
 
