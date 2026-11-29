@@ -5,7 +5,7 @@ using System.Windows.Data;
 using System.Windows.Threading;
 using Microsoft.Win32;
 
-namespace FotoStapel;
+namespace PhotoScan;
 
 internal sealed record ExportRow(string Source, string Status, string FileName);
 internal sealed record ExportItem(Photo Photo, ExportPhoto Snapshot, int Number);

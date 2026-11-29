@@ -1,4 +1,4 @@
-namespace FotoStapel;
+namespace PhotoScan;
 
 internal static class PanasonicScanMode
 {

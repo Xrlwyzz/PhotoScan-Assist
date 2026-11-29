@@ -7,7 +7,7 @@ using System.Windows.Media.Imaging;
 using PixelFormat = System.Drawing.Imaging.PixelFormat;
 using Color = System.Drawing.Color;
 
-namespace FotoStapel;
+namespace PhotoScan;
 
 internal static class BitmapTools
 {

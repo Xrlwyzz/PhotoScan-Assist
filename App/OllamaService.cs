@@ -2,7 +2,7 @@ using System.Net.Http;
 using System.Net.Http.Json;
 using System.Text.Json;
 
-namespace FotoStapel;
+namespace PhotoScan;
 
 internal sealed class OllamaService : IAsyncDisposable
 {
@@ -141,7 +141,7 @@ internal sealed class OllamaService : IAsyncDisposable
         string local = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
         string standard = Path.Combine(local, "Programs", "Ollama", "ollama.exe");
         if (File.Exists(standard)) return standard;
-        string? configured = Environment.GetEnvironmentVariable("FOTOSTAPEL_OLLAMA_EXE");
+        string? configured = ProfilePaths.OllamaExecutable;
         if (File.Exists(configured)) return configured;
         foreach (string folder in (Environment.GetEnvironmentVariable("PATH") ?? "").Split(';', StringSplitOptions.RemoveEmptyEntries))
         {

@@ -1,6 +1,6 @@
 using System.Windows;
 
-namespace FotoStapel;
+namespace PhotoScan;
 
 public partial class MainWindow
 {

@@ -1,4 +1,4 @@
-namespace FotoStapel;
+namespace PhotoScan;
 
 internal enum WorkspacePane { Batches = 1, Photos = 2, Metadata = 4 }
 

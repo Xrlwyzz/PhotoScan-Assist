@@ -11,7 +11,7 @@ using System.Windows.Threading;
 using Microsoft.Win32;
 using NAPS2.Scan;
 
-namespace FotoStapel;
+namespace PhotoScan;
 
 public partial class MainWindow : Window
 {

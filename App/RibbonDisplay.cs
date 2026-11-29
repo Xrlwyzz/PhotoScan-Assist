@@ -1,7 +1,7 @@
 using System.Windows;
 using System.Windows.Media;
 
-namespace FotoStapel;
+namespace PhotoScan;
 
 public static class RibbonDisplay
 {

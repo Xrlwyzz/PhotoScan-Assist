@@ -15,7 +15,7 @@
     <OrientationModelPath Condition="!Exists('$(OrientationModelPath)') And Exists('../../Foto-Drehtest/.runtime/orientation-v2.onnx')">../../Foto-Drehtest/.runtime/orientation-v2.onnx</OrientationModelPath>
   </PropertyGroup>
   <ItemGroup>
-    <EmbeddedResource Include="Translations.txt" LogicalName="FotoStapel.Translations.txt" />
+    <EmbeddedResource Include="Translations.txt" LogicalName="PhotoScan.Translations.txt" />
     <PackageReference Include="NAPS2.Sdk" Version="1.3.0" />
     <PackageReference Include="NAPS2.Sdk.Worker.Win32" Version="1.3.0" />
     <PackageReference Include="NAPS2.Images.Wpf" Version="1.3.0" />

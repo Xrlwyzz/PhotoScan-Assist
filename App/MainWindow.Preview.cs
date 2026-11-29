@@ -4,7 +4,7 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 
-namespace FotoStapel;
+namespace PhotoScan;
 
 public partial class MainWindow
 {

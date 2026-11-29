@@ -4,7 +4,7 @@ using System.Runtime.InteropServices;
 using System.Text.RegularExpressions;
 using System.Windows.Media.Imaging;
 
-namespace FotoStapel;
+namespace PhotoScan;
 
 internal sealed class StampReader(OllamaService ollama)
 {

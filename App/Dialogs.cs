@@ -8,7 +8,7 @@ using System.Windows.Media.Imaging;
 using ShapeRectangle = System.Windows.Shapes.Rectangle;
 using DrawingRectangle = System.Drawing.RectangleF;
 
-namespace FotoStapel;
+namespace PhotoScan;
 
 internal sealed record AppOptions
 {
@@ -32,16 +32,7 @@ internal sealed record AppOptions
     public Shortcut Clockwise { get; init; } = new(Key.Up);
     public Shortcut CounterClockwise { get; init; } = new(Key.Down);
 
-    private static string SettingsPath
-    {
-        get
-        {
-            string? configured = Environment.GetEnvironmentVariable("FOTOSTAPEL_ARBEITSORDNER");
-            return string.IsNullOrWhiteSpace(configured)
-                ? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "FotoStapel", "einstellungen.json")
-                : Path.Combine(configured, "einstellungen.json");
-        }
-    }
+    private static string SettingsPath => ProfilePaths.Settings;
 
     public static AppOptions Load()
     {

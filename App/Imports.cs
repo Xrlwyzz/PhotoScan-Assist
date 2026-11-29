@@ -2,7 +2,7 @@ using System.Drawing;
 using System.Runtime.InteropServices;
 using System.Text.RegularExpressions;
 
-namespace FotoStapel;
+namespace PhotoScan;
 
 internal enum ImportMode { Auto, Fronts, Alternating, BackFirst, Suffixes }
 internal sealed record ImportedBatch(string Name, IReadOnlyList<Photo> Photos, ImportMode Mode);

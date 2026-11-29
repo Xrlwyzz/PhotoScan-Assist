@@ -1,7 +1,7 @@
 using System.Text.Json;
 using System.Windows;
 
-namespace FotoStapel;
+namespace PhotoScan;
 
 public partial class App : Application
 {
@@ -73,7 +73,7 @@ public partial class App : Application
                 sample.Date = "1999-06";
                 sample.Title = "EXIF-Prüfung";
                 sample.Description = "Zeile 1\nZeile 2 mit Umlaut ö";
-                sample.Keywords = "Test, Fotostapel";
+                sample.Keywords = "Test, PhotoScan";
                 string exported = await services.Exporter.SaveAsync(ExportPhoto.From(sample), result, Exporter.NextNumber(result), stop.Token);
                 string exportedAgain = await services.Exporter.SaveAsync(ExportPhoto.From(sample), result, 1, stop.Token);
                 var readback = await services.Exif.ReadAsync(exported, stop.Token);
@@ -116,7 +116,7 @@ internal sealed class AppServices : IAsyncDisposable
 
     public AppServices()
     {
-        Scratch = Path.GetFullPath(Path.Combine(Path.GetTempPath(), $"FotoStapel-{Guid.NewGuid():N}"));
+        Scratch = Path.GetFullPath(Path.Combine(Path.GetTempPath(), $"PhotoScan-{Guid.NewGuid():N}"));
         Directory.CreateDirectory(Scratch);
         _scanner = new Lazy<Scanning>(() => new Scanning(Scratch));
         Stamps = new StampReader(Ollama);

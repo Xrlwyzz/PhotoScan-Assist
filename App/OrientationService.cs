@@ -2,7 +2,7 @@ using System.Drawing;
 using Microsoft.ML.OnnxRuntime;
 using Microsoft.ML.OnnxRuntime.Tensors;
 
-namespace FotoStapel;
+namespace PhotoScan;
 
 internal sealed class OrientationService : IDisposable
 {

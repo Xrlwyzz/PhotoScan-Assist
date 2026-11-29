@@ -4,7 +4,7 @@ using System.Windows.Controls;
 using System.Windows.Data;
 using System.Windows.Threading;
 
-namespace FotoStapel;
+namespace PhotoScan;
 
 public partial class MainWindow
 {

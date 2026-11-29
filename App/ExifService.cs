@@ -1,7 +1,7 @@
 using System.Text.Json;
 using System.Text.RegularExpressions;
 
-namespace FotoStapel;
+namespace PhotoScan;
 
 internal sealed class ExifService(string scratch)
 {
@@ -168,7 +168,7 @@ internal sealed class Exporter(ExifService exif)
 
     public async Task<string> SaveAsync(ExportPhoto photo, string directory, int number, CancellationToken cancellation)
     {
-        string staging = Path.Combine(directory, $".fotostapel-{Guid.NewGuid():N}.jpg");
+        string staging = Path.Combine(directory, $".photoscan-{Guid.NewGuid():N}.jpg");
         try
         {
             using var bitmap = BitmapTools.Load(photo.Front, out ushort orientation);

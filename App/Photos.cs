@@ -3,7 +3,7 @@ using System.Runtime.CompilerServices;
 using System.Text.RegularExpressions;
 using System.Windows.Media.Imaging;
 
-namespace FotoStapel;
+namespace PhotoScan;
 
 internal readonly record struct PhotoDate(int Year, int? Month, int? Day)
 {

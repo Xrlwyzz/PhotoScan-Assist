@@ -2,7 +2,7 @@ using System.Text.RegularExpressions;
 using System.Windows.Data;
 using System.Windows.Markup;
 
-namespace FotoStapel;
+namespace PhotoScan;
 
 internal static class L
 {
@@ -75,7 +75,7 @@ internal static class L
 
     private static Dictionary<string, string[]> Load()
     {
-        using var stream = typeof(L).Assembly.GetManifestResourceStream("FotoStapel.Translations.txt")
+        using var stream = typeof(L).Assembly.GetManifestResourceStream("PhotoScan.Translations.txt")
             ?? throw new InvalidOperationException("Missing translations.");
         using var reader = new StreamReader(stream);
         var result = new Dictionary<string, string[]>(StringComparer.Ordinal);

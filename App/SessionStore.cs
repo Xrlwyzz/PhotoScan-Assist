@@ -1,6 +1,6 @@
 using System.Text.Json;
 
-namespace FotoStapel;
+namespace PhotoScan;
 
 internal sealed record BatchState(string Name, PhotoState[] Photos);
 internal sealed record PhotoLocation(int Batch, int Photo);
@@ -15,10 +15,7 @@ internal sealed class SessionStore : IDisposable
 
     public SessionStore()
     {
-        string? configured = Environment.GetEnvironmentVariable("FOTOSTAPEL_ARBEITSORDNER");
-        _root = Path.GetFullPath(string.IsNullOrWhiteSpace(configured)
-            ? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "FotoStapel", "Arbeitsstand")
-            : configured);
+        _root = ProfilePaths.Workspace;
         _captures = Path.Combine(_root, "Scans");
         Directory.CreateDirectory(_captures);
         _journal = Path.Combine(_root, "arbeitsstand.json");

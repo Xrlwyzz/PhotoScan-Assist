@@ -4,12 +4,12 @@ using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Input;
 
-namespace FotoStapel;
+namespace PhotoScan;
 
 public partial class MainWindow
 {
     private const double SplitGap = 8, PreviewMinimum = 285, StackHeight = 645;
-    private const string PaneDragFormat = "FotoStapel.WorkspacePane";
+    private const string PaneDragFormat = "PhotoScan.WorkspacePane";
     private static readonly WorkspacePane[] Panes = Enum.GetValues<WorkspacePane>();
     private readonly List<RenderedColumn> _workspaceColumns = [];
     private bool _workspaceReady, _stacked;

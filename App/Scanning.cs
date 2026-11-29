@@ -2,7 +2,7 @@ using NAPS2.Images;
 using NAPS2.Images.Wpf;
 using NAPS2.Scan;
 
-namespace FotoStapel;
+namespace PhotoScan;
 
 internal sealed record ScannerChoice(ScanDevice Device, TwainDsm Manager)
 {

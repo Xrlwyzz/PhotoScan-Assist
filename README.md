@@ -19,8 +19,8 @@ The **Language** dropdown in **Settings** switches between German, English, Fren
 5. Run the following from the repository root.
 
 ```powershell
-dotnet publish App/FotoStapel.csproj -c Release -r win-x64 --self-contained true -o Testversion
-.TestversionFotoStapel.exe
+dotnet publish App/PhotoScan.csproj -c Release -r win-x64 --self-contained true -o Testversion
+.\Testversion\PhotoScan.exe
 ```
 
 The app uses NuGet for its .NET dependencies. Personal scans, workspaces, test exports, model weights, and third-party binaries are kept outside the repository.
