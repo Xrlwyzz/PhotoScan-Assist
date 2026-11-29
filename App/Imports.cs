@@ -19,6 +19,27 @@ internal static class Imports
         @"^(?<base>.+?)[ _.-](?<side>a|b|front|back|vorderseite|rückseite|rueckseite|vorn|hinten)$",
         RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
 
+    public static bool IsSupportedImage(string path) => ImageExtensions.Contains(Path.GetExtension(path));
+
+    public static (IReadOnlyList<Photo> Photos, ImportMode Mode) ReadFiles(IEnumerable<string> paths, ImportMode requested)
+    {
+        var files = paths.Where(IsSupportedImage).ToArray();
+        Array.Sort(files, (first, second) => StrCmpLogicalW(Path.GetFileName(first), Path.GetFileName(second)));
+        var named = PairNamed(files);
+        ImportMode mode = requested;
+        if (mode == ImportMode.Auto)
+            mode = named.Any(photo => photo.HasBack) ? ImportMode.Suffixes
+                : files.Length % 2 == 0 && LooksAlternating(files) ? ImportMode.Alternating : ImportMode.Fronts;
+        IReadOnlyList<Photo> photos = mode switch
+        {
+            ImportMode.Suffixes => named,
+            ImportMode.Alternating => Scanning.Pairs(files),
+            ImportMode.BackFirst => Scanning.Pairs(files, true),
+            _ => files.Select(file => new Photo(file)).ToArray()
+        };
+        return (photos, mode);
+    }
+
     public static IReadOnlyList<ImportedBatch> Read(string directory, bool recursive, ImportMode requested,
         CancellationToken cancellation)
     {
@@ -28,26 +49,8 @@ internal static class Imports
         while (pending.TryDequeue(out string? current))
         {
             cancellation.ThrowIfCancellationRequested();
-            var files = Directory.EnumerateFiles(current)
-                .Where(path => ImageExtensions.Contains(Path.GetExtension(path))).ToArray();
-            Array.Sort(files, (first, second) => StrCmpLogicalW(Path.GetFileName(first), Path.GetFileName(second)));
-            if (files.Length > 0)
-            {
-                var named = PairNamed(files);
-                ImportMode mode = requested;
-                if (mode == ImportMode.Auto)
-                    mode = named.Any(photo => photo.HasBack) ? ImportMode.Suffixes
-                        : files.Length % 2 == 0 && LooksAlternating(files) ? ImportMode.Alternating : ImportMode.Fronts;
-                IReadOnlyList<Photo> photos = mode switch
-                {
-                    ImportMode.Suffixes => named,
-                    ImportMode.Alternating => Scanning.Pairs(files),
-                    ImportMode.BackFirst => Scanning.Pairs(files, true),
-                    _ => files.Select(file => new Photo(file)).ToArray()
-                };
-                string name = new DirectoryInfo(current).Name;
-                batches.Add(new ImportedBatch(name, photos, mode));
-            }
+            var (photos, mode) = ReadFiles(Directory.EnumerateFiles(current), requested);
+            if (photos.Count > 0) batches.Add(new ImportedBatch(new DirectoryInfo(current).Name, photos, mode));
             if (recursive)
                 foreach (string child in Directory.EnumerateDirectories(current).Order(StringComparer.OrdinalIgnoreCase))
                     if (new DirectoryInfo(child).LinkTarget is null) pending.Enqueue(child);

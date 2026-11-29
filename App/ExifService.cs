@@ -86,9 +86,9 @@ internal sealed class ExifService(string scratch)
             Text("XMP:Description", photo.Description);
             Text("EXIF:ImageDescription", photo.Description);
             string[] keys = photo.Keywords.Split([',', ';'], StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries);
-            arguments.AddRange(["-XMP:Subject=", "-EXIF:XPKeywords="]);
-            foreach (var key in keys) arguments.Add("-XMP:Subject+=" + SingleLine(key));
-            if (keys.Length > 0) arguments.Add("-EXIF:XPKeywords=" + SingleLine(string.Join("; ", keys)));
+            if (keys.Length == 0) arguments.Add("-XMP:Subject=");
+            foreach (var key in keys) arguments.Add("-XMP:Subject=" + SingleLine(key));
+            arguments.Add("-EXIF:XPKeywords=" + SingleLine(string.Join("; ", keys)));
             if (photo.Date is { Day: null } || !string.IsNullOrWhiteSpace(photo.Backprint))
             {
                 var comment = new List<string>();

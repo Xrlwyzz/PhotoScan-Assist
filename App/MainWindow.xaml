@@ -4,6 +4,7 @@
         xmlns:local="clr-namespace:PhotoScan"
         Title="PhotoScan Assist" Width="1450" Height="890" MinWidth="900" MinHeight="640"
         WindowStartupLocation="CenterScreen"
+        AllowDrop="True" PreviewDragOver="ExternalImportDragOver" PreviewDrop="ExternalImportDrop"
         Loaded="WindowLoaded" Closing="WindowClosing" PreviewKeyDown="WindowKeyDown" SizeChanged="RibbonSizeChanged">
   <Window.Resources>
     <ResourceDictionary>

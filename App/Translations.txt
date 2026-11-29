@@ -378,3 +378,13 @@ Kein TWAIN-Gerät erreichbar.|No TWAIN device is reachable.|Aucun périphérique
 Bitte einen größeren Ausschnitt markieren.|Select a larger area.|Sélectionnez une zone plus grande.|Selecciona un área mayor.|Выделите область побольше.
 Strg+|Ctrl+|Ctrl+|Ctrl+|Ctrl+
 Umschalt+|Shift+|Maj+|Mayús+|Shift+
+Texterkennung einrichten|Set up text recognition|Configurer la reconnaissance du texte|Configurar el reconocimiento de texto|Настроить распознавание текста
+Die Texterkennung lädt das lokale Modell. Du kannst den Download später im Programm fortsetzen.|Text recognition is downloading its local model. You can resume the download in the app later.|Le modèle local de reconnaissance du texte est en cours de téléchargement. Vous pourrez reprendre le téléchargement dans l’application.|Se está descargando el modelo local de reconocimiento de texto. Puedes reanudar la descarga más tarde en la aplicación.|Загружается локальная модель распознавания текста. Загрузку можно продолжить позже в приложении.
+Verarbeitet|Processed|Traitée|Procesada|Обработано
+Automatische Drehung|Auto-rotating|Rotation automatique|Rotación automática|Автоповорот
+Metadaten werden gelesen|Reading metadata|Lecture des métadonnées|Leyendo metadatos|Чтение метаданных
+Datum wird erkannt|Reading date|Reconnaissance de la date|Leyendo la fecha|Распознавание даты
+Dateien importieren|Import files|Importer des fichiers|Importar archivos|Импорт файлов
+Name des neuen Stapels|New batch name|Nom du nouveau lot|Nombre del lote nuevo|Название нового пакета
+Es ist kein Stapel ausgewählt. Sollen die Dateien in einen neuen Stapel importiert werden?|No batch is selected. Import the files into a new batch?|Aucun lot n’est sélectionné. Importer les fichiers dans un nouveau lot ?|No hay un lote seleccionado. ¿Importar los archivos a un lote nuevo?|Пакет не выбран. Импортировать файлы в новый пакет?
+Stapel anlegen und importieren|Create batch and import|Créer le lot et importer|Crear lote e importar|Создать пакет и импортировать

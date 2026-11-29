@@ -69,6 +69,8 @@ internal sealed record StampRegion(int Angle, ImageRegion Region);
 [Flags]
 internal enum ReviewIssue { None = 0, Pairing = 1, Date = 2, Orientation = 4, ReadError = 8, Source = 16 }
 
+internal enum PhotoProcessingStage { Waiting, Preparing, Rotating, ReadingMetadata, ReadingDate }
+
 internal sealed record PhotoChanges(string Date, string Title, string Description, string Keywords, int Turn,
     ImageCorrections Corrections, MetadataFields Edited, bool RotationEdited, bool Reviewed);
 
@@ -90,6 +92,7 @@ internal sealed class Photo : Notify
     private PhotoExportRecord? _export;
     private MetadataFields _editedMetadata;
     private bool _analysisFinished, _reviewed;
+    private PhotoProcessingStage _processingStage;
     private ReviewIssue _issues;
     private ImageCorrections _corrections = new();
 
@@ -140,8 +143,24 @@ internal sealed class Photo : Notify
         _ => ""
     };
     public string ReviewReasonLabel => L.Text(ReviewReason);
-    public string State => L.Text(Dirty ? "Offen" : "Gespeichert");
-    public string ListStatus => NeedsReview ? L.Format("Prüfen · {0}", State) : AnalysisFinished ? State : L.Text("Wird ausgewertet");
+    public string State => L.Text(Dirty ? "Verarbeitet" : "Gespeichert");
+    public string ListStatus => AnalysisFinished
+        ? NeedsReview ? L.Format("Prüfen · {0}", State) : State
+        : L.Text(_processingStage switch
+        {
+            PhotoProcessingStage.Preparing => "Wird ausgewertet",
+            PhotoProcessingStage.Rotating => "Automatische Drehung",
+            PhotoProcessingStage.ReadingMetadata => "Metadaten werden gelesen",
+            PhotoProcessingStage.ReadingDate => "Datum wird erkannt",
+            _ => "Offen"
+        });
+
+    public void SetProcessingStage(PhotoProcessingStage stage)
+    {
+        if (_processingStage == stage) return;
+        _processingStage = stage;
+        Raise(nameof(ListStatus));
+    }
     public string? ExportedPath => _export?.Path;
     public string DateLabel => string.IsNullOrWhiteSpace(Date) ? L.Text("Ohne Datum") : Date;
     public string Date

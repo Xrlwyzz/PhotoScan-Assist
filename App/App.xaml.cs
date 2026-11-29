@@ -20,6 +20,13 @@ public partial class App : Application
 
         var options = AppOptions.Load();
         L.Select(options.Language);
+        if (e.Args is ["--check-ollama"] or ["--prepare-ocr"] or ["--prepare-ocr-quiet"])
+        {
+            ShutdownMode = ShutdownMode.OnExplicitShutdown;
+            Shutdown(await OcrSetup.RunAsync(e.Args[0]));
+            return;
+        }
+
         SessionStore? session = null;
         try
         {

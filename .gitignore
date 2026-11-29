@@ -3,6 +3,7 @@ vendor/
 Testversion/
 Testversion-*/
 Pruefexport-*/
+Installer/out/
 **/bin/
 **/obj/
 **/*_wpftmp.csproj

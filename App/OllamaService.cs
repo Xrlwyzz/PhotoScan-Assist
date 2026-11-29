@@ -51,7 +51,13 @@ internal sealed class OllamaService : IAsyncDisposable
         finally { _request.Release(); }
     }
 
-    private async Task PrepareAsync(IProgress<string>? progress, CancellationToken cancellation)
+    internal async Task<bool> IsAvailableAsync(CancellationToken cancellation) =>
+        LocateExecutable() is not null || await PingAsync(cancellation);
+
+    internal async Task<bool> IsModelAvailableAsync(CancellationToken cancellation) =>
+        await PingAsync(cancellation) && await ContainsModelAsync("api/tags", cancellation);
+
+    internal async Task PrepareAsync(IProgress<string>? progress, CancellationToken cancellation)
     {
         if (_ready) return;
         if (!await PingAsync(cancellation))

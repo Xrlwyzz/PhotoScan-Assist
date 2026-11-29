@@ -303,26 +303,6 @@ public partial class MainWindow : Window
             await ImportAsync(chooser.FolderName, job.Recursive, job.Mode);
     }
 
-    private async Task ImportAsync(string path, bool recursive, ImportMode mode)
-    {
-        await RunOperationAsync("Bildordner wird geprüft …", async token =>
-        {
-            var imported = await Task.Run(() => Imports.Read(path, recursive, mode, token), token);
-            Batch? first = null;
-            foreach (var group in imported)
-            {
-                var stack = AddBatch(group.Name);
-                first ??= stack;
-                AddPhotos(stack, group.Photos, imported: true);
-            }
-            if (first is not null) BatchList.SelectedItem = first;
-            int count = imported.Sum(group => group.Photos.Count);
-            int pairs = imported.Sum(group => group.Photos.Count(photo => photo.HasBack));
-            SetStatus(count == 0 ? "Keine unterstützten Bilddateien gefunden." :
-                $"{count} Fotos importiert · {pairs} mit Rückseite.");
-        });
-    }
-
     private Batch AddBatch(string name)
     {
         var batch = new Batch(name);
@@ -388,12 +368,15 @@ public partial class MainWindow : Window
     private async Task AnalyzeAsync(AnalysisJob job, CancellationToken cancellation)
     {
         Photo photo = job.Photo;
+        await Dispatcher.InvokeAsync(() => photo.SetProcessingStage(job.Options.AutoOrientation
+            ? PhotoProcessingStage.Rotating : PhotoProcessingStage.Preparing));
         var thumbnail = BitmapTools.Preview(photo.Front, 200);
         var rotation = job.Options.AutoOrientation ? _services.Orientation.Read(photo.Front) : (0, 1.0);
         ExistingMetadata? metadata = null;
         string? metadataWarning = null;
         if (job.Imported)
         {
+            await Dispatcher.InvokeAsync(() => photo.SetProcessingStage(PhotoProcessingStage.ReadingMetadata));
             try { metadata = await _services.Exif.ReadAsync(photo.Front, cancellation); }
             catch (Exception error) when (error is not OperationCanceledException) { metadataWarning = "Metadaten konnten nicht eingelesen werden."; }
         }
@@ -404,6 +387,7 @@ public partial class MainWindow : Window
             if (rotation.Item2 >= 0.65) photo.SetRotation(rotation.Item1, false);
             photo.UpdateIssue(ReviewIssue.Orientation, rotation.Item2 < 0.65);
             photo.UpdateIssue(ReviewIssue.Source, false);
+            if (photo.HasBack && job.Options.AutoDate) photo.SetProcessingStage(PhotoProcessingStage.ReadingDate);
             photo.Analysis = photo.HasBack && job.Options.AutoDate ? "Rückseite wird gelesen …" :
                 photo.MissingBack ? "Gegenstück fehlt · Zuordnung prüfen" :
                 photo.ScanModeUnclear ? "Scanart unklar · Seite einzeln übernommen" : "Bereit zur Kontrolle";

@@ -1,0 +1,36 @@
+PhotoScan Assist includes the following separately licensed components.
+License files provided with the dependency packages are in this directory.
+
+.NET and Windows Desktop Runtime
+Microsoft and .NET contributors
+Sources: https://github.com/dotnet/runtime and https://github.com/dotnet/wpf
+
+NAPS2 SDK and TWAIN worker
+NAPS2 Contributors
+LGPL. The installed DLLs are separate from the application.
+Source for the bundled SDK: https://github.com/cyanfish/naps2/tree/8ae3e82203115754e804fe9c14f00f6bd86ee192
+
+ONNX Runtime
+Microsoft and contributors
+Source: https://github.com/microsoft/onnxruntime/tree/v1.23.2
+
+Microsoft Visual C++ Runtime
+Microsoft application-local x64 redistributable files from Visual Studio
+https://learn.microsoft.com/cpp/windows/redistributing-visual-cpp-files
+
+Image orientation model, version 2
+Duarte Barbosa, MIT license
+Release: https://github.com/duartebarbosadev/deep-image-orientation-detection/releases/tag/v2
+
+ExifTool and its Windows package
+Phil Harvey, Oliver Betz and the Strawberry Perl project
+The executable is a separate tool. Its licenses and Perl modules are installed
+with the Windows distribution under Tools/ExifTool.
+Source: https://github.com/exiftool/exiftool
+Windows launcher: https://oliverbetz.de/pages/Artikel/ExifTool-for-Windows
+Perl distribution: https://strawberryperl.com/
+
+Ollama and GLM-OCR, if selected in the installer, are downloaded from their
+respective original sources and installed outside the PhotoScan directory.
+https://github.com/ollama/ollama
+https://ollama.com/library/glm-ocr:q8_0

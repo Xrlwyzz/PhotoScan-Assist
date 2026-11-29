@@ -12,6 +12,8 @@ namespace PhotoScan;
 
 internal sealed record AppOptions
 {
+    private const int CurrentShortcutSchema = 1;
+
     public bool NativeTwain { get; init; } = true;
     public bool BackFirst { get; init; }
     public bool AutoOrientation { get; init; } = true;
@@ -27,10 +29,11 @@ internal sealed record AppOptions
     public bool ShowMetadata { get; init; } = true;
     public MetadataFields VisibleMetadata { get; init; } = MetadataFields.All;
     public WorkspaceLayout Layout { get; init; } = new();
-    public Shortcut Previous { get; init; } = new(Key.Left);
-    public Shortcut Next { get; init; } = new(Key.Right);
-    public Shortcut Clockwise { get; init; } = new(Key.Up);
-    public Shortcut CounterClockwise { get; init; } = new(Key.Down);
+    public int ShortcutSchema { get; init; }
+    public Shortcut Previous { get; init; } = new(Key.Up);
+    public Shortcut Next { get; init; } = new(Key.Down);
+    public Shortcut Clockwise { get; init; } = new(Key.Right);
+    public Shortcut CounterClockwise { get; init; } = new(Key.Left);
 
     private static string SettingsPath => ProfilePaths.Settings;
 
@@ -38,10 +41,22 @@ internal sealed record AppOptions
     {
         try
         {
-            return File.Exists(SettingsPath)
+            var options = File.Exists(SettingsPath)
                 ? JsonSerializer.Deserialize<AppOptions>(File.ReadAllText(SettingsPath)) ?? new AppOptions() : new AppOptions();
+            if (options.ShortcutSchema >= CurrentShortcutSchema) return options;
+            bool oldDefaults = options.Previous == new Shortcut(Key.Left) && options.Next == new Shortcut(Key.Right) &&
+                options.Clockwise == new Shortcut(Key.Up) && options.CounterClockwise == new Shortcut(Key.Down);
+            var defaults = new AppOptions();
+            return oldDefaults ? options with
+            {
+                ShortcutSchema = CurrentShortcutSchema, Previous = defaults.Previous, Next = defaults.Next,
+                Clockwise = defaults.Clockwise, CounterClockwise = defaults.CounterClockwise
+            } : options with { ShortcutSchema = CurrentShortcutSchema };
         }
-        catch (Exception error) when (error is IOException or JsonException or UnauthorizedAccessException) { return new AppOptions(); }
+        catch (Exception error) when (error is IOException or JsonException or UnauthorizedAccessException)
+        {
+            return new AppOptions { ShortcutSchema = CurrentShortcutSchema };
+        }
     }
 
     public void Save()
@@ -314,12 +329,14 @@ internal static partial class Dialogs
         return dialog.ShowDialog() == true ? (recursive.IsChecked == true, (ImportMode)choices.SelectedIndex) : null;
     }
 
-    public static string? Text(Window owner, string title, string label, string initialValue, Func<string, bool> valid)
+    public static string? Text(Window owner, string title, string label, string initialValue, Func<string, bool> valid,
+        string? prompt = null, string accept = "Übernehmen")
     {
         var (dialog, form) = Form(owner, title, 415);
+        if (prompt is not null) Label(form, prompt);
         var field = Field(form, label, initialValue);
         string? result = null;
-        Buttons(dialog, form, "Übernehmen", () =>
+        Buttons(dialog, form, accept, () =>
         {
             string value = field.Text.Trim();
             if (!valid(value))
