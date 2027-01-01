@@ -170,6 +170,22 @@ Die Scanart wird im Herstellerdialog gewählt. Bei Duplex die Leerseitenentfernu
 Scanner liefert die Rückseite zuerst|Scanner returns the back first|Le scanner fournit le verso en premier|El escáner entrega primero el reverso|Сканер сначала возвращает оборот
 Vorderseiten automatisch ausrichten|Auto-rotate photo fronts|Orienter automatiquement les rectos|Orientar los anversos automáticamente|Автоматически поворачивать лицевую сторону
 Datum der Rückseite lokal erkennen|Read dates on backs locally|Reconnaître la date au verso en local|Leer localmente la fecha del reverso|Распознавать дату на обороте локально
+Datum automatisch|Auto-detect dates|Date automatique|Fecha automática|Дата автоматически
+Ausrichtung automatisch|Auto-orient photos|Orientation automatique|Orientación automática|Автоориентация
+Beim Einlesen|On scan or import|À la numérisation ou à l’importation|Al escanear o importar|При сканировании или импорте
+Bei neuen Scans und Importen das Datum der Rückseite erkennen|Detect the date on the back of newly scanned and imported photos|Détecter la date au verso des photos numérisées ou importées|Detectar la fecha del reverso de las fotos escaneadas o importadas|Распознавать дату на обороте сканируемых и импортируемых фото
+Bei neuen Scans und Importen die Vorderseite automatisch ausrichten|Automatically orient the front of newly scanned and imported photos|Orienter automatiquement le recto des photos numérisées ou importées|Orientar automáticamente el anverso de las fotos escaneadas o importadas|Автоматически ориентировать лицевую сторону сканируемых и импортируемых фото
+Automatik|Automatic processing|Traitement automatique|Procesamiento automático|Автообработка
+Datum erkennen|Detect date|Détecter la date|Detectar fecha|Распознать дату
+Automatisch ausrichten|Auto-orient|Orienter automatiquement|Orientar automáticamente|Автоматически ориентировать
+Datum auf den Rückseiten der markierten Fotos erkennen|Detect dates on the backs of the selected photos|Détecter les dates au verso des photos sélectionnées|Detectar fechas en el reverso de las fotos seleccionadas|Распознать даты на обороте выбранных фото
+Vorderseiten der markierten Fotos automatisch ausrichten|Automatically orient the fronts of the selected photos|Orienter automatiquement le recto des photos sélectionnées|Orientar automáticamente el anverso de las fotos seleccionadas|Автоматически ориентировать лицевую сторону выбранных фото
+Datum auf den Rückseiten aller Fotos im Stapel erkennen|Detect dates on the backs of all photos in the batch|Détecter les dates au verso de toutes les photos du lot|Detectar fechas en el reverso de todas las fotos del lote|Распознать даты на обороте всех фото в пакете
+Vorderseiten aller Fotos im Stapel automatisch ausrichten|Automatically orient the fronts of all photos in the batch|Orienter automatiquement le recto de toutes les photos du lot|Orientar automáticamente el anverso de todas las fotos del lote|Автоматически ориентировать лицевую сторону всех фото в пакете
+Fotos automatisch ausgerichtet|Photos auto-oriented|Photos orientées automatiquement|Fotos orientadas automáticamente|Фото автоматически ориентированы
+Foto {0} von {1}|Photo {0} of {1}|Photo {0} sur {1}|Foto {0} de {1}|Фото {0} из {1}
+{0} Foto(s) ausgewertet.|Photos analyzed: {0}.|Photos analysées : {0}.|Fotos analizadas: {0}.|Обработано фото: {0}.
+Bei {0} Foto(s) fehlt die Quelldatei.|Photos with a missing source file: {0}.|Photos dont le fichier source est manquant : {0}.|Fotos sin archivo de origen: {0}.|Отсутствуют исходные файлы у {0} фото.
 Auflösung ohne Herstellerdialog (dpi)|Resolution without manufacturer’s dialog (dpi)|Résolution sans boîte de dialogue du fabricant (ppp)|Resolución sin el cuadro del fabricante (ppp)|Разрешение без диалога производителя (dpi)
 Zweistellige Jahre bis einschließlich dieser Zahl als 2000er lesen|Treat two-digit years up to this number as 2000s|Interpréter les années à deux chiffres jusqu’à ce nombre comme des années 2000|Interpretar los años de dos cifras hasta este número como años 2000|Двузначные годы до этого числа включительно считать годами XXI века
 Tastenfeld anklicken und die gewünschte Taste oder Kombination drücken.|Click a shortcut field and press the key or key combination.|Cliquez sur un champ de raccourci et appuyez sur la touche ou la combinaison souhaitée.|Haz clic en un campo de atajo y pulsa la tecla o combinación deseada.|Щёлкните по полю сочетания и нажмите нужную клавишу или комбинацию.

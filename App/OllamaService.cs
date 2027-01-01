@@ -4,6 +4,8 @@ using System.Text.Json;
 
 namespace PhotoScan;
 
+internal readonly record struct Transcription(string Text, double? MeanLogProbability);
+
 internal sealed class OllamaService : IAsyncDisposable
 {
     public const string Model = "glm-ocr:q8_0";
@@ -15,7 +17,8 @@ internal sealed class OllamaService : IAsyncDisposable
     private Process? _server;
     private bool _ready, _initiallyLoaded, _usedModel;
 
-    public async Task<string> TranscribeAsync(byte[] image, IProgress<string>? progress, CancellationToken cancellation)
+    public async Task<Transcription> TranscribeAsync(byte[] image, IProgress<string>? progress, CancellationToken cancellation,
+        bool includeConfidence = false)
     {
         await _request.WaitAsync(cancellation);
         try
@@ -28,6 +31,7 @@ internal sealed class OllamaService : IAsyncDisposable
                 model = Model,
                 messages = new[] { new { role = "user", content = "Text Recognition:", images = new[] { Convert.ToBase64String(image) } } },
                 stream = false,
+                logprobs = includeConfidence,
                 keep_alive = -1,
                 options = new { temperature = 0, num_ctx = 4096, num_predict = 100 }
             };
@@ -36,7 +40,9 @@ internal sealed class OllamaService : IAsyncDisposable
             await EnsureSuccessAsync(response, deadline.Token);
             using var result = await JsonDocument.ParseAsync(await response.Content.ReadAsStreamAsync(deadline.Token),
                 cancellationToken: deadline.Token);
-            return result.RootElement.GetProperty("message").GetProperty("content").GetString() ?? "";
+            var payload = result.RootElement;
+            string text = payload.GetProperty("message").GetProperty("content").GetString() ?? "";
+            return new Transcription(text, includeConfidence ? MeanLogProbability(payload) : null);
         }
         catch (OperationCanceledException) when (!cancellation.IsCancellationRequested)
         {
@@ -49,6 +55,20 @@ internal sealed class OllamaService : IAsyncDisposable
             throw;
         }
         finally { _request.Release(); }
+    }
+
+    private static double? MeanLogProbability(JsonElement payload)
+    {
+        if (!payload.TryGetProperty("logprobs", out var tokens) || tokens.ValueKind != JsonValueKind.Array) return null;
+        double sum = 0;
+        int count = 0;
+        foreach (var token in tokens.EnumerateArray())
+        {
+            if (string.IsNullOrWhiteSpace(token.GetProperty("token").GetString())) continue;
+            sum += token.GetProperty("logprob").GetDouble();
+            count++;
+        }
+        return count > 0 && double.IsFinite(sum) ? sum / count : null;
     }
 
     internal async Task<bool> IsAvailableAsync(CancellationToken cancellation) =>

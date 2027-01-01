@@ -187,6 +187,17 @@
               <TextBlock Text="{local:Tr 'Metadaten'}" Style="{StaticResource RibbonCaption}" />
               </StackPanel>
             </Border>
+            <Border Style="{StaticResource RibbonGroup}">
+              <StackPanel>
+                <StackPanel Orientation="Horizontal">
+                  <Button x:Name="RecognizePhotosButton" Click="RecognizePhotosClick" Content="{local:Tr 'Datum erkennen'}" ToolTip="{local:Tr 'Datum auf den Rückseiten der markierten Fotos erkennen'}"
+                          Style="{StaticResource RibbonAction}" local:RibbonDisplay.Icon="{StaticResource IconCalendar}" />
+                  <Button x:Name="AlignPhotosButton" Click="AlignPhotosClick" Content="{local:Tr 'Automatisch ausrichten'}" ToolTip="{local:Tr 'Vorderseiten der markierten Fotos automatisch ausrichten'}"
+                          Style="{StaticResource RibbonAction}" local:RibbonDisplay.Icon="{StaticResource IconRefresh}" Margin="0" />
+                </StackPanel>
+                <TextBlock Text="{local:Tr 'Automatik'}" Style="{StaticResource RibbonCaption}" />
+              </StackPanel>
+            </Border>
             <StackPanel>
               <StackPanel Orientation="Horizontal">
                 <Button x:Name="UndoButton" Click="UndoClick" Content="{local:Tr 'Rückgängig'}" ToolTip="{local:Tr 'Letzte Änderung rückgängig machen (Strg+Z)'}"
@@ -215,14 +226,25 @@
                 <TextBlock Text="{local:Tr 'Verwalten'}" Style="{StaticResource RibbonCaption}" />
               </StackPanel>
             </Border>
+            <Border Style="{StaticResource RibbonGroup}">
+              <StackPanel>
+                <StackPanel Orientation="Horizontal">
+                  <Button x:Name="SaveFromStackButton" Click="SaveBatchClick" Content="{local:Tr 'Stapel speichern'}" ToolTip="{local:Tr 'Alle Fotos im ausgewählten Stapel als JPEG speichern'}"
+                          Style="{StaticResource RibbonAction}" local:RibbonDisplay.Icon="{StaticResource IconSaveStack}" />
+                  <Button x:Name="BatchDateButton" Click="BatchDateClick" Content="{local:Tr 'Datum für undatierte Fotos…'}" ToolTip="{local:Tr 'Gemeinsames Datum für alle Fotos ohne Datum im Stapel eintragen'}"
+                          Style="{StaticResource RibbonAction}" local:RibbonDisplay.Icon="{StaticResource IconCalendar}" Margin="0" />
+                </StackPanel>
+                <TextBlock Text="{local:Tr 'Fotos im Stapel'}" Style="{StaticResource RibbonCaption}" />
+              </StackPanel>
+            </Border>
             <StackPanel>
               <StackPanel Orientation="Horizontal">
-                <Button x:Name="SaveFromStackButton" Click="SaveBatchClick" Content="{local:Tr 'Stapel speichern'}" ToolTip="{local:Tr 'Alle Fotos im ausgewählten Stapel als JPEG speichern'}"
-                        Style="{StaticResource RibbonAction}" local:RibbonDisplay.Icon="{StaticResource IconSaveStack}" />
-                <Button x:Name="BatchDateButton" Click="BatchDateClick" Content="{local:Tr 'Datum für undatierte Fotos…'}" ToolTip="{local:Tr 'Gemeinsames Datum für alle Fotos ohne Datum im Stapel eintragen'}"
-                        Style="{StaticResource RibbonAction}" local:RibbonDisplay.Icon="{StaticResource IconCalendar}" Margin="0" />
+                <Button x:Name="RecognizeBatchButton" Click="RecognizeBatchClick" Content="{local:Tr 'Datum erkennen'}" ToolTip="{local:Tr 'Datum auf den Rückseiten aller Fotos im Stapel erkennen'}"
+                        Style="{StaticResource RibbonAction}" local:RibbonDisplay.Icon="{StaticResource IconCalendar}" />
+                <Button x:Name="AlignBatchButton" Click="AlignBatchClick" Content="{local:Tr 'Automatisch ausrichten'}" ToolTip="{local:Tr 'Vorderseiten aller Fotos im Stapel automatisch ausrichten'}"
+                        Style="{StaticResource RibbonAction}" local:RibbonDisplay.Icon="{StaticResource IconRefresh}" Margin="0" />
               </StackPanel>
-              <TextBlock Text="{local:Tr 'Fotos im Stapel'}" Style="{StaticResource RibbonCaption}" />
+              <TextBlock Text="{local:Tr 'Automatik'}" Style="{StaticResource RibbonCaption}" />
             </StackPanel>
           </StackPanel>
         </Border>
@@ -313,6 +335,19 @@
             </Border>
             <Border Style="{StaticResource RibbonGroup}">
               <StackPanel>
+                <StackPanel Orientation="Horizontal">
+                  <ToggleButton x:Name="AutoDateToggle" Click="AutomaticAnalysisChanged" Content="{local:Tr 'Datum automatisch'}"
+                                ToolTip="{local:Tr 'Bei neuen Scans und Importen das Datum der Rückseite erkennen'}"
+                                Style="{StaticResource RibbonToggle}" local:RibbonDisplay.Icon="{StaticResource IconCalendar}" />
+                  <ToggleButton x:Name="AutoOrientationToggle" Click="AutomaticAnalysisChanged" Content="{local:Tr 'Ausrichtung automatisch'}"
+                                ToolTip="{local:Tr 'Bei neuen Scans und Importen die Vorderseite automatisch ausrichten'}"
+                                Style="{StaticResource RibbonToggle}" local:RibbonDisplay.Icon="{StaticResource IconRefresh}" Margin="0" />
+                </StackPanel>
+                <TextBlock Text="{local:Tr 'Beim Einlesen'}" Style="{StaticResource RibbonCaption}" />
+              </StackPanel>
+            </Border>
+            <Border Style="{StaticResource RibbonGroup}">
+              <StackPanel>
                 <Button Click="FileNameOptionsClick" Content="{local:Tr 'Dateinamen…'}"
                         ToolTip="{local:Tr 'Standardvorlage für Dateinamen festlegen'}" Style="{StaticResource RibbonAction}"
                         local:RibbonDisplay.Icon="{StaticResource IconSave}" Margin="0" />
@@ -356,6 +391,9 @@
                 <MenuItem x:Name="SaveBatchMenuItem" Header="{local:Tr 'Stapel speichern…'}" Click="SaveBatchClick" />
                 <MenuItem x:Name="BatchDateMenuItem" Header="{local:Tr 'Datum für undatierte Fotos…'}" Click="BatchDateClick" />
                 <Separator />
+                <MenuItem x:Name="RecognizeBatchMenu" Header="{local:Tr 'Datum erkennen'}" Click="RecognizeBatchClick" />
+                <MenuItem x:Name="AlignBatchMenu" Header="{local:Tr 'Automatisch ausrichten'}" Click="AlignBatchClick" />
+                <Separator />
                 <MenuItem Header="{local:Tr 'Stapel löschen…'}" Click="DeleteBatchClick" />
               </ContextMenu>
             </ListBox.ContextMenu>
@@ -392,6 +430,7 @@
                 <Separator />
                 <MenuItem Header="{local:Tr 'Links drehen'}" Click="TurnLeftClick" />
                 <MenuItem Header="{local:Tr 'Rechts drehen'}" Click="TurnRightClick" />
+                <MenuItem Header="{local:Tr 'Automatisch ausrichten'}" Click="AlignPhotosClick" />
                 <MenuItem x:Name="CropFrontMenu" Header="{local:Tr 'Vorderseite zuschneiden…'}" Click="CropFrontClick" />
                 <MenuItem x:Name="StraightenMenu" Header="{local:Tr 'Vorderseite gerade richten…'}" Click="StraightenFrontClick" />
                 <MenuItem x:Name="ResetFrontMenu" Header="{local:Tr 'Bildkorrektur zurücksetzen'}" Click="ResetFrontClick" />
@@ -401,6 +440,7 @@
                 <MenuItem x:Name="AssignBackMenu" Header="{local:Tr 'Rückseite zuordnen…'}" Click="AssignBackClick" />
                 <MenuItem x:Name="SwapSidesMenu" Header="{local:Tr 'Seiten tauschen'}" Click="SwapSidesClick" />
                 <MenuItem x:Name="SplitPairMenu" Header="{local:Tr 'Paar trennen'}" Click="SplitPairClick" />
+                <MenuItem x:Name="RecognizePhotosMenu" Header="{local:Tr 'Datum erkennen'}" Click="RecognizePhotosClick" />
                 <Separator />
                 <MenuItem Header="{local:Tr 'Auswahl speichern…'}" Click="SaveSelectedClick" />
                 <MenuItem Header="{local:Tr 'Aus Stapel löschen…'}" InputGestureText="{local:Tr 'Entf'}" Click="RemoveClick" />

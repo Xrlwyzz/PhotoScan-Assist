@@ -6,6 +6,8 @@ PhotoScan Assist is a Windows desktop app for digitizing printed photos. It scan
 
 Download [PhotoScan-Setup.exe](https://github.com/Xrlwyzz/PhotoScan-Assist/releases/latest/download/PhotoScan-Setup.exe) for Windows 10 22H2 or Windows 11 (x64). The installer includes the .NET 10 Desktop Runtime, the Visual C++ runtime files, ExifTool, and the orientation model. Select local text recognition during setup to install Ollama and download GLM-OCR if either is missing.
 
+The installer requests administrator approval and installs PhotoScan Assist for all users. The default location is `C:\Program Files\PhotoScan`. If you have an older installation under `%LOCALAPPDATA%\Programs\PhotoScan`, uninstall it from Windows Settings before running the new installer to avoid two installations. Uninstalling the old version preserves your workspace and settings.
+
 For a manual installation or to build from source, follow the dependency steps below.
 
 ## Use
@@ -44,6 +46,6 @@ Install [Inno Setup 7](https://jrsoftware.org/inno-setup/downloads) and complete
 .\Installer\Build-Installer.ps1
 ~~~
 
-The setup executable is written to `Installer/out/PhotoScan-Setup.exe`. It installs for the current user on x64 Windows 10 22H2 or Windows 11. The app, .NET 10 Desktop Runtime, Visual C++ runtime files, ExifTool, and the orientation model are included. Select local text recognition to let setup check for Ollama, install it if needed, and download GLM-OCR if it is missing. This option requires internet access for missing components.
+The setup executable is written to `Installer/out/PhotoScan-Setup.exe`. The app, .NET 10 Desktop Runtime, Visual C++ runtime files, ExifTool, and the orientation model are included. Select local text recognition to let setup check for Ollama, install it if needed, and download GLM-OCR if it is missing. This option requires internet access for missing components.
 
 Windows lists PhotoScan Assist under Installed apps for uninstallation. The workspace, photos, settings, and the separate Ollama installation live outside the program directory.

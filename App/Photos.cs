@@ -94,6 +94,7 @@ internal sealed class Photo : Notify
     private MetadataFields _editedMetadata;
     private bool _analysisFinished, _reviewed;
     private PhotoProcessingStage _processingStage;
+    private PhotoProcessingStage? _manualProcessingStage;
     private ReviewIssue _issues;
     private ImageCorrections _corrections = new();
 
@@ -145,9 +146,9 @@ internal sealed class Photo : Notify
     };
     public string ReviewReasonLabel => L.Text(ReviewReason);
     public string State => L.Text(Dirty ? "Verarbeitet" : "Gespeichert");
-    public string ListStatus => AnalysisFinished
+    public string ListStatus => AnalysisFinished && _manualProcessingStage is null
         ? NeedsReview ? L.Format("Prüfen · {0}", State) : State
-        : L.Text(_processingStage switch
+        : L.Text((_manualProcessingStage ?? _processingStage) switch
         {
             PhotoProcessingStage.Preparing => "Wird ausgewertet",
             PhotoProcessingStage.Rotating => "Automatische Drehung",
@@ -160,6 +161,12 @@ internal sealed class Photo : Notify
     {
         if (_processingStage == stage) return;
         _processingStage = stage;
+        Raise(nameof(ListStatus));
+    }
+
+    public void SetManualProcessingStage(PhotoProcessingStage? stage)
+    {
+        _manualProcessingStage = stage;
         Raise(nameof(ListStatus));
     }
     public string? ExportedPath => _export?.Path;

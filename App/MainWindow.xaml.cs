@@ -371,7 +371,7 @@ public partial class MainWindow : Window
         await Dispatcher.InvokeAsync(() => photo.SetProcessingStage(job.Options.AutoOrientation
             ? PhotoProcessingStage.Rotating : PhotoProcessingStage.Preparing));
         var thumbnail = BitmapTools.Preview(photo.Front, 200);
-        var rotation = job.Options.AutoOrientation ? _services.Orientation.Read(photo.Front) : (0, 1.0);
+        (int Angle, double Score)? rotation = job.Options.AutoOrientation ? _services.Orientation.Read(photo.Front) : null;
         ExistingMetadata? metadata = null;
         string? metadataWarning = null;
         if (job.Imported)
@@ -384,8 +384,11 @@ public partial class MainWindow : Window
         {
             photo.SetThumbnail(thumbnail);
             if (metadata is not null) photo.PopulateMetadata(metadata);
-            if (rotation.Item2 >= 0.65) photo.SetRotation(rotation.Item1, false);
-            photo.UpdateIssue(ReviewIssue.Orientation, rotation.Item2 < 0.65);
+            if (rotation is { } orientation)
+            {
+                if (orientation.Score >= MinimumOrientationConfidence) photo.SetRotation(orientation.Angle, false);
+                photo.UpdateIssue(ReviewIssue.Orientation, orientation.Score < MinimumOrientationConfidence);
+            }
             photo.UpdateIssue(ReviewIssue.Source, false);
             if (photo.HasBack && job.Options.AutoDate) photo.SetProcessingStage(PhotoProcessingStage.ReadingDate);
             photo.Analysis = photo.HasBack && job.Options.AutoDate ? "Rückseite wird gelesen …" :
@@ -405,7 +408,8 @@ public partial class MainWindow : Window
                 photo.Analysis = L.Combine(photo.Analysis, metadataWarning);
             }
             if (string.IsNullOrWhiteSpace(photo.Date)) photo.UpdateIssue(ReviewIssue.Date, true);
-            if (rotation.Item2 < 0.65) photo.Analysis = L.Combine(photo.Analysis, "Ausrichtung bitte prüfen");
+            if (rotation is { Score: < MinimumOrientationConfidence })
+                photo.Analysis = L.Combine(photo.Analysis, "Ausrichtung bitte prüfen");
         });
     }
 
@@ -432,17 +436,15 @@ public partial class MainWindow : Window
 
     private async void RetryClick(object sender, RoutedEventArgs e)
     {
-        if (ActivePhoto is Photo photo && photo.Back is string path)
-            await ReadStampManuallyAsync(photo, (progress, token) =>
-                _services.Stamps.ReadAsync(path, _options.YearPivot, progress, token));
+        if (ActivePhoto is Photo photo) await RecognizeDatesAsync([photo]);
     }
 
     private async Task ReadStampManuallyAsync(Photo photo, Func<IProgress<string>?, CancellationToken, Task<StampResult>> read)
     {
         await RunOperationAsync("Datumsaufdruck wird lokal gelesen …", async token =>
         {
-            if (_analysis.TryGetValue(photo, out var pending)) await pending.WaitAsync(token);
-            var result = await Task.Run(() => read(_modelProgress, token), token);
+            var result = await AnalyzePhotoManuallyAsync(photo, PhotoProcessingStage.ReadingDate,
+                () => read(_modelProgress, token), token);
             ApplyStamp(photo, result, replaceDate: false);
             if (result.Date is PhotoDate value && value.ToString() != photo.Date &&
                 (string.IsNullOrWhiteSpace(photo.Date) || Ask($"Das erkannte Datum ist {value}. Soll es den bisherigen Wert ersetzen?", "Datumsaufdruck")))
@@ -627,6 +629,8 @@ public partial class MainWindow : Window
         }
         SaveBatchMenuItem.IsEnabled = batch.Photos.Count > 0;
         BatchDateMenuItem.IsEnabled = SaveBatchMenuItem.IsEnabled && _options.VisibleMetadata.HasFlag(MetadataFields.Date);
+        RecognizeBatchMenu.IsEnabled = batch.Photos.Any(photo => photo.HasBack);
+        AlignBatchMenu.IsEnabled = SaveBatchMenuItem.IsEnabled;
     }
 
     private void PhotoChanged(object sender, SelectionChangedEventArgs e)
@@ -788,6 +792,7 @@ public partial class MainWindow : Window
         CropFrontMenu.IsEnabled = StraightenMenu.IsEnabled = AssignBackMenu.IsEnabled = single;
         ResetFrontMenu.IsEnabled = single && ActivePhoto is { Corrections.IsEmpty: false };
         SwapSidesMenu.IsEnabled = SplitPairMenu.IsEnabled = single && ActivePhoto?.HasBack == true;
+        RecognizePhotosMenu.IsEnabled = SelectedPhotos.Any(photo => photo.HasBack);
     }
 
     private static bool IsItemContextMenu(ListBox list, ContextMenuEventArgs e) => e.CursorLeft < 0 ||
@@ -955,6 +960,13 @@ public partial class MainWindow : Window
         SaveBatchButton.IsEnabled = SaveFromStackButton.IsEnabled = idle && batch is { Photos.Count: > 0 };
         BulkMetadataButton.IsEnabled = idle && selected > 0 && _options.VisibleMetadata != MetadataFields.None;
         BatchDateButton.IsEnabled = idle && batch is { Photos.Count: > 0 } && _options.VisibleMetadata.HasFlag(MetadataFields.Date);
+        AutoDateToggle.IsEnabled = AutoOrientationToggle.IsEnabled = idle;
+        AutoDateToggle.IsChecked = _options.AutoDate;
+        AutoOrientationToggle.IsChecked = _options.AutoOrientation;
+        AlignPhotosButton.IsEnabled = idle && selected > 0;
+        RecognizePhotosButton.IsEnabled = idle && SelectedPhotos.Any(item => item.HasBack);
+        AlignBatchButton.IsEnabled = idle && batch is { Photos.Count: > 0 };
+        RecognizeBatchButton.IsEnabled = idle && batch?.Photos.Any(item => item.HasBack) == true;
         RemoveButton.IsEnabled = idle && selected > 0;
         CropFrontButton.IsEnabled = StraightenButton.IsEnabled = idle && selected == 1;
         UndoButton.IsEnabled = idle && _undo.Count > 0;

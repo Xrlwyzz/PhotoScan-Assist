@@ -17,11 +17,11 @@ AppVersion={#ProductVersion}
 AppPublisher={#ProductName}
 VersionInfoVersion={#ProductVersion}
 VersionInfoDescription={#ProductName} Setup
-DefaultDirName={localappdata}\Programs\PhotoScan
+DefaultDirName={autopf}\PhotoScan
 DefaultGroupName={#ProductName}
 UninstallDisplayIcon={app}\{#AppExe}
 DisableProgramGroupPage=yes
-PrivilegesRequired=lowest
+PrivilegesRequired=admin
 ArchitecturesAllowed=x64os
 ArchitecturesInstallIn64BitMode=x64os
 MinVersion=10.0.19045
@@ -52,7 +52,7 @@ Name: "{autoprograms}\{#ProductName}"; Filename: "{app}\{#AppExe}"
 Name: "{autodesktop}\{#ProductName}"; Filename: "{app}\{#AppExe}"; Tasks: desktopicon
 
 [Run]
-Filename: "{app}\{#AppExe}"; Description: "{cm:LaunchProgram,{#ProductName}}"; Flags: nowait postinstall skipifsilent unchecked
+Filename: "{app}\{#AppExe}"; Description: "{cm:LaunchProgram,{#ProductName}}"; Flags: nowait postinstall runasoriginaluser skipifsilent unchecked
 
 [CustomMessages]
 en.OcrTask=Set up local text recognition (Ollama and model, internet required)
@@ -99,6 +99,7 @@ end;
 function InstallOllama: Boolean;
 var
   Code: Integer;
+  StageDir, UserSetup: String;
 begin
   Result := False;
   DownloadPage.Clear;
@@ -116,15 +117,33 @@ begin
   end;
 
   WizardForm.StatusLabel.Caption := CustomMessage('InstallingOllama');
-  if not Exec(ExpandConstant('{tmp}\OllamaSetup.exe'),
-    '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART', '',
-    SW_HIDE, ewWaitUntilTerminated, Code) then
+  // The original user may not be able to read the elevated setup's temporary folder.
+  StageDir := ExpandConstant('{app}\OllamaSetup-') + ExtractFileName(ExpandConstant('{tmp}'));
+  if not CreateDir(StageDir) then
   begin
-    Log('Ollama setup could not start: ' + SysErrorMessage(Code));
+    Log('Ollama setup staging directory could not be created.');
     Exit;
   end;
-  Result := Code = 0;
-  Log(Format('Ollama setup exit code: %d', [Code]));
+  UserSetup := StageDir + '\OllamaSetup.exe';
+  try
+    if not CopyFile(ExpandConstant('{tmp}\OllamaSetup.exe'), UserSetup, True) then
+    begin
+      Log('Ollama setup could not be copied to the staging directory.');
+      Exit;
+    end;
+    if not ExecAsOriginalUser(UserSetup, '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART',
+      StageDir, SW_HIDE, ewWaitUntilTerminated, Code) then
+    begin
+      Log('Ollama setup could not start: ' + SysErrorMessage(Code));
+      Exit;
+    end;
+    Result := Code = 0;
+    Log(Format('Ollama setup exit code: %d', [Code]));
+  finally
+    DeleteFile(UserSetup);
+    if not RemoveDir(StageDir) then
+      Log('Ollama setup staging directory could not be removed.');
+  end;
 end;
 
 function PrepareOcr: Boolean;
@@ -134,7 +153,7 @@ var
 begin
   Result := False;
   Exe := ExpandConstant('{app}\{#AppExe}');
-  if not Exec(Exe, '--check-ollama', ExpandConstant('{app}'),
+  if not ExecAsOriginalUser(Exe, '--check-ollama', ExpandConstant('{app}'),
     SW_HIDE, ewWaitUntilTerminated, Code) then
   begin
     Log('Ollama detection could not start: ' + SysErrorMessage(Code));
@@ -157,7 +176,7 @@ begin
     Params := '--prepare-ocr';
     ShowMode := SW_SHOWNORMAL;
   end;
-  if not Exec(Exe, Params, ExpandConstant('{app}'), ShowMode, ewWaitUntilTerminated, Code) then
+  if not ExecAsOriginalUser(Exe, Params, ExpandConstant('{app}'), ShowMode, ewWaitUntilTerminated, Code) then
   begin
     Log('OCR setup could not start: ' + SysErrorMessage(Code));
     Exit;

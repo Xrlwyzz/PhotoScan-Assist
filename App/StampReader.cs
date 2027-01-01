@@ -15,29 +15,40 @@ internal sealed class StampReader(OllamaService ollama)
     {
         using var back = BitmapTools.Load(path, out _);
         var regular = KnownCandidates(back);
-        Payload? first = null;
+        StampResult? fallback = null;
         foreach (var candidate in regular)
         {
             cancellation.ThrowIfCancellationRequested();
             var image = MakePayload(back, candidate, pointMatrix: true);
-            first ??= image;
-            var result = await ReadPayloadAsync(image, pivot, progress, cancellation).ConfigureAwait(false);
+            var (result, _) = await ReadPayloadAsync(image, pivot, progress, cancellation).ConfigureAwait(false);
             if (result.Date is not null || result.Conflicting) return result;
+            fallback ??= result;
         }
 
+        StampResult? bandPreview = null;
         foreach (var candidate in FindBands(back).Take(8))
         {
             cancellation.ThrowIfCancellationRequested();
             var image = MakePayload(back, candidate, pointMatrix: true);
-            first ??= image;
-            var result = await ReadPayloadAsync(image, pivot, progress, cancellation).ConfigureAwait(false);
+            var (result, _) = await ReadPayloadAsync(image, pivot, progress, cancellation).ConfigureAwait(false);
             if (result.Date is not null || result.Conflicting) return result;
             var natural = MakePayload(back, candidate, pointMatrix: false);
-            result = await ReadPayloadAsync(natural, pivot, progress, cancellation).ConfigureAwait(false);
-            if (result.Date is not null || result.Conflicting) return result;
+            var (naturalResult, confidence) = await ReadPayloadAsync(natural, pivot, progress, cancellation,
+                allowYearOnly: true, includeConfidence: true).ConfigureAwait(false);
+            if (naturalResult.Date is not null)
+            {
+                if (confidence is null) return naturalResult;
+                var opposite = MakePayload(back, Opposite(back.Size, candidate), pointMatrix: false);
+                var (oppositeResult, oppositeConfidence) = await ReadPayloadAsync(opposite, pivot, progress, cancellation,
+                    allowYearOnly: true, includeConfidence: true).ConfigureAwait(false);
+                return oppositeResult.Date == naturalResult.Date && oppositeConfidence > confidence ? oppositeResult : naturalResult;
+            }
+            if (naturalResult.Conflicting) return naturalResult;
+            fallback ??= naturalResult;
+            if (natural.Original.PixelWidth >= 1.5 * natural.Original.PixelHeight) bandPreview ??= naturalResult;
         }
 
-        return new StampResult(null, "", first?.Original, Region: first?.Region);
+        return bandPreview ?? fallback ?? new StampResult(null, "", null);
     }
 
     public async Task<StampResult> ReadSelectionAsync(string path, int angle, RectangleF normalized, int pivot,
@@ -52,20 +63,31 @@ internal sealed class StampReader(OllamaService ollama)
         if (region.Width < 6 || region.Height < 6) throw new ArgumentException("Bitte einen größeren Ausschnitt markieren.");
         var candidate = new Candidate(angle, region, 1);
         var dot = MakePayload(original, candidate, pointMatrix: true);
-        var result = await ReadPayloadAsync(dot, pivot, progress, cancellation).ConfigureAwait(false);
+        var (result, _) = await ReadPayloadAsync(dot, pivot, progress, cancellation).ConfigureAwait(false);
         if (result.Date is not null || result.Conflicting) return result;
-        return await ReadPayloadAsync(MakePayload(original, candidate, pointMatrix: false),
-            pivot, progress, cancellation).ConfigureAwait(false);
+        var (natural, _) = await ReadPayloadAsync(MakePayload(original, candidate, pointMatrix: false),
+            pivot, progress, cancellation, allowYearOnly: true).ConfigureAwait(false);
+        return natural;
     }
 
-    private async Task<StampResult> ReadPayloadAsync(Payload image, int pivot, IProgress<string>? progress,
-        CancellationToken cancellation)
+    private async Task<(StampResult Result, double? Confidence)> ReadPayloadAsync(Payload image, int pivot,
+        IProgress<string>? progress, CancellationToken cancellation, bool allowYearOnly = false, bool includeConfidence = false)
     {
-        string text = await ollama.TranscribeAsync(image.Image, progress, cancellation).ConfigureAwait(false);
-        var dates = StampDates.Extract(text, pivot);
-        if (dates.Count == 1) return new StampResult(dates[0].Date, dates[0].Printed, image.Original, Region: image.Region);
+        var transcription = await ollama.TranscribeAsync(image.Image, progress, cancellation, includeConfidence).ConfigureAwait(false);
+        var dates = StampDates.Extract(transcription.Text, pivot, allowYearOnly);
+        if (dates.Count == 1)
+            return (new StampResult(dates[0].Date, dates[0].Printed, image.Original, Region: image.Region), transcription.MeanLogProbability);
         bool ambiguous = dates.Count > 1;
-        return new StampResult(null, ambiguous ? string.Join(" / ", dates.Select(date => date.Printed)) : "", image.Original, ambiguous, image.Region);
+        return (new StampResult(null, ambiguous ? string.Join(" / ", dates.Select(date => date.Printed)) : "",
+            image.Original, ambiguous, image.Region), null);
+    }
+
+    private static Candidate Opposite(Size original, Candidate candidate)
+    {
+        var size = candidate.Angle % 180 == 0 ? original : new Size(original.Height, original.Width);
+        var region = candidate.Region;
+        return candidate with { Angle = (candidate.Angle + 180) % 360,
+            Region = new Rectangle(size.Width - region.Right, size.Height - region.Bottom, region.Width, region.Height) };
     }
 
     private static IEnumerable<Candidate> KnownCandidates(Bitmap original)
@@ -218,7 +240,7 @@ internal static class StampDates
         @"(?<![\d.])(?:(?<iso>1[89]\d{2}|20\d{2})\s*(?<isep>[-/.])\s*(?<im>\d{1,2})(?:\s*\k<isep>\s*(?<id>\d{1,2}))?|(?:(?<d>\d{1,2})\s*(?<sep>[./-])\s*)?(?<m>\d{1,2})\s*(?(sep)\k<sep>|[./-])\s*(?<y>\d{4}|\d{2}))(?![\d.])",
         RegexOptions.CultureInvariant);
 
-    public static IReadOnlyList<(PhotoDate Date, string Printed)> Extract(string text, int pivot)
+    public static IReadOnlyList<(PhotoDate Date, string Printed)> Extract(string text, int pivot, bool allowYearOnly)
     {
         var found = new Dictionary<PhotoDate, string>();
         foreach (Match match in PrintedDate.Matches(text))
@@ -233,6 +255,13 @@ internal static class StampDates
             var date = new PhotoDate(year, month, day == 0 ? null : day);
             found.TryAdd(date, Regex.Replace(match.Value, @"\s+", ""));
         }
+
+        string trimmed = text.Trim();
+        if (allowYearOnly && found.Count == 0 && trimmed.Length == 4 &&
+            int.TryParse(trimmed, NumberStyles.None, CultureInfo.InvariantCulture, out int isolatedYear) &&
+            isolatedYear >= 1800 && isolatedYear <= DateTime.Today.Year + 1)
+            found.Add(new PhotoDate(isolatedYear, null, null), trimmed);
+
         return found.Select(item => (item.Key, item.Value)).ToArray();
     }
 
